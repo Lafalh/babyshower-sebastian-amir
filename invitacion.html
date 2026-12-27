@@ -528,6 +528,12 @@ main{
 .flotante-rsvp.oculto{ display:none !important; }
 @keyframes latido{ 50%{ transform:translateX(-50%) translateY(-4px); } }
 
+.btn-musica{
+  position:fixed; top:14px; right:14px; z-index:30;
+  width:44px; min-height:44px; padding:0; margin:0;
+}
+.btn-musica[aria-pressed="false"]{ opacity:.75; text-decoration:line-through; }
+
 /* Pie de página */
 .pie{
   display:flex;
@@ -740,6 +746,7 @@ main{
 </main>
 
 <a class="boton boton--rojo flotante-rsvp oculto" id="btn-flotante" href="#seccion-rsvp">¡Confirma aquí!</a>
+<button class="boton btn-musica" id="btn-musica" type="button" aria-label="Música" aria-pressed="true" hidden>♪</button>
 
 <script>
 /* ================================================================
@@ -752,6 +759,12 @@ const CONFIG = {
 
   fondo: "bosque",           // "bosque" o "pasto"
   mostrarCambioFondo: false, // false para ocultar el botón de probar bosque/pasto
+
+  // Música: suena al abrir la invitación. Toca la introducción y luego repite de Inicio a Fin (segundos)
+  musica: "musica.mp3",      // "" = sin música
+  musicaLoopInicio: 28.91,
+  musicaLoopFin: 70.21163,
+  musicaVolumen: 0.5,        // 0 a 1
 
   // Fecha y hora confirmadas: 9 de enero de 2027, 2:30 p. m.
   fechaHoraInicio: "2027-01-09T14:30:00-06:00",
@@ -1044,11 +1057,41 @@ function iniciarFlotante() {
   obs.observe($("btn-ir-rsvp"));
 }
 
+/* Música en loop. Web Audio y no <audio loop>, que deja un silencio en cada vuelta */
+const musicaBytes = CONFIG.musica
+  ? fetch(CONFIG.musica).then((r) => r.ok ? r.arrayBuffer() : null).catch(() => null)
+  : null;
+let audioCtx = null;
+async function iniciarMusica() {
+  const AC = window.AudioContext || window.webkitAudioContext;
+  if (!musicaBytes || !AC) return;
+  audioCtx = new AC();        // debe crearse dentro del toque: el navegador bloquea el sonido antes
+  audioCtx.resume();
+  const bytes = await musicaBytes;
+  if (!bytes) return;
+  const fuente = audioCtx.createBufferSource(), volumen = audioCtx.createGain();
+  try { fuente.buffer = await audioCtx.decodeAudioData(bytes); } catch (e) { return; }
+  fuente.loop = true;
+  fuente.loopStart = CONFIG.musicaLoopInicio;
+  fuente.loopEnd = CONFIG.musicaLoopFin;
+  volumen.gain.value = CONFIG.musicaVolumen;
+  fuente.connect(volumen).connect(audioCtx.destination);
+  fuente.start();
+
+  const btn = $("btn-musica");
+  const aplicar = () => btn.getAttribute("aria-pressed") === "true" && !document.hidden ? audioCtx.resume() : audioCtx.suspend();
+  btn.onclick = () => { btn.setAttribute("aria-pressed", String(btn.getAttribute("aria-pressed") !== "true")); aplicar(); };
+  document.addEventListener("visibilitychange", aplicar);
+  btn.hidden = false;
+  aplicar();
+}
+
 /* Abrir la invitación con animación de Pokéball */
 let abriendo = false;
 function abrirInvitacion() {
   if (abriendo) return;
   abriendo = true;
+  iniciarMusica();
   $("btn-abrir").disabled = true;
   $("btn-ball").disabled = true;
   $("portada").classList.add("abriendo");

@@ -19,6 +19,7 @@ Tema Pokémon en pixel art (letra Jersey 10). Mismo sistema de confirmación que
 Las páginas y para quién es cada una están en `CONFIGURACION.md`. Además:
 
 - `ajustes.js`: único lugar donde se pega la URL `/exec` del Apps Script.
+- `musica.mp3`: tema de título de Pokémon FireRed/LeafGreen (introducción + una vuelta). El loop se define en `CONFIG` (`musicaLoopInicio`, `musicaLoopFin`); si se cambia la canción hay que ajustar esos segundos.
 - `google-apps-script.gs`: backend; se pega en Google, no corre en GitHub.
 - `img/vista-previa.jpg` y `img/vista-previa-panel.jpg`: imagen al compartir los links por WhatsApp (1200×630).
 - `extraer_sprites.py`, `dibujar_sprites.py`: generan los sprites de `img/`; la página no los usa.
