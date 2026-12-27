@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Invitados · Baby shower de Sebastian Amir</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="img/pokeball.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jersey+10&display=swap" rel="stylesheet">
+<script src="ajustes.js"></script>
+<script src="en-vivo.js"></script>
+<style>
+:root{
+  --tinta:#263B27; --papel:#FFFDF4; --crema-2:#F4F2E4;
+  --hoja:#73B55E; --hoja-cla:#DDF3CF; --hoja-osc:#4B7F3E;
+  --miel:#FFE07D; --miel-osc:#D4A137; --rojo:#D94E41; --rojo-osc:#A83329;
+}
+*{ box-sizing:border-box; margin:0; padding:0; }
+body{
+  font-family:"Jersey 10", ui-monospace, monospace;
+  font-size:1.38rem; line-height:1.2; color:var(--tinta);
+  background:#98C860 url(img/fondo_bosque.png) repeat;
+  background-size:96px 96px; image-rendering:pixelated;
+  min-height:100svh; padding-bottom:48px;
+}
+.nav{
+  display:flex; background:var(--tinta);
+  box-shadow:0 4px 0 rgba(0,0,0,.22);
+}
+.nav a{
+  flex:1; text-align:center; padding:12px 6px; color:var(--papel); text-decoration:none;
+  font-size:1.35rem; border-right:2px solid var(--hoja-osc);
+}
+.nav a:last-child{ border-right:none; }
+.nav a.activo, .nav a:hover{ background:var(--hoja); color:var(--tinta); }
+
+.envoltura{ max-width:1080px; margin:0 auto; padding:20px 14px; display:grid; gap:18px; }
+.caja{
+  background:var(--papel); padding:18px 16px;
+  box-shadow:0 0 0 3px var(--hoja), 0 -5px 0 var(--tinta), 0 5px 0 var(--tinta), -5px 0 0 var(--tinta), 5px 0 0 var(--tinta), 0 10px 0 rgba(30,48,28,.22);
+}
+header.caja{ display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; }
+h1{ font-size:2.2rem; font-weight:400; display:flex; align-items:center; gap:10px; }
+h1 img{ width:32px; height:32px; image-rendering:pixelated; }
+.sub{ color:var(--hoja-osc); font-size:1.15rem; }
+.acciones{ display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+
+.resumen{ display:grid; grid-template-columns:repeat(auto-fit, minmax(120px,1fr)); gap:10px; }
+.dato{ background:var(--hoja-cla); padding:10px 8px; text-align:center; box-shadow:0 0 0 3px var(--hoja); }
+.dato b{ font-weight:400; display:block; font-size:2.2rem; line-height:1; }
+.dato span{ font-size:1.1rem; color:var(--hoja-osc); }
+
+.barra{ display:flex; flex-wrap:wrap; gap:10px; align-items:center; }
+.barra input, .barra select{
+  min-height:42px; padding:6px 10px;
+  font:400 1.3rem "Jersey 10", monospace; color:var(--tinta);
+  background:var(--crema-2); border:0;
+  box-shadow:0 -3px 0 var(--tinta), 0 3px 0 var(--tinta), -3px 0 0 var(--tinta), 3px 0 0 var(--tinta);
+}
+.barra input{ flex:1 1 220px; }
+.chips{ display:flex; gap:8px; flex-wrap:wrap; }
+.chip{
+  padding:5px 12px; background:var(--crema-2); cursor:pointer; font-size:1.2rem;
+  box-shadow:0 -2px 0 var(--tinta), 0 2px 0 var(--tinta), -2px 0 0 var(--tinta), 2px 0 0 var(--tinta);
+}
+.chip.on{ background:var(--miel); }
+
+.lista{ display:grid; grid-template-columns:repeat(auto-fill, minmax(280px, 1fr)); gap:14px; }
+.card{
+  background:var(--papel); padding:16px 14px; display:flex; flex-direction:column; gap:8px;
+  box-shadow:0 0 0 3px var(--hoja), 0 -4px 0 var(--tinta), 0 4px 0 var(--tinta), -4px 0 0 var(--tinta), 4px 0 0 var(--tinta);
+}
+.card.dup{ box-shadow:0 0 0 3px var(--rojo), 0 -4px 0 var(--tinta), 0 4px 0 var(--tinta), -4px 0 0 var(--tinta), 4px 0 0 var(--tinta); }
+.card-head{ display:flex; justify-content:space-between; align-items:flex-start; gap:8px; }
+.card-nombre{ font-size:1.65rem; line-height:1.05; }
+.badge{ font-size:1rem; padding:2px 6px; background:var(--rojo); color:#FFF; margin-left:6px; vertical-align:middle; }
+.meta{ font-size:1.2rem; color:var(--hoja-osc); }
+.msg{ background:var(--crema-2); padding:8px 10px; font-size:1.25rem; }
+.card-acciones{ display:flex; gap:8px; flex-wrap:wrap; margin-top:auto; padding-top:4px; }
+
+.boton{
+  display:inline-flex; align-items:center; justify-content:center; min-height:38px;
+  padding:4px 12px; font:400 1.25rem "Jersey 10", monospace;
+  color:var(--tinta); background:var(--miel); border:0; cursor:pointer; text-decoration:none;
+  box-shadow:0 -3px 0 var(--tinta), 0 3px 0 var(--tinta), -3px 0 0 var(--tinta), 3px 0 0 var(--tinta), inset 0 -3px 0 var(--miel-osc);
+}
+.boton--verde{ background:var(--hoja-cla); box-shadow:0 -3px 0 var(--tinta), 0 3px 0 var(--tinta), -3px 0 0 var(--tinta), 3px 0 0 var(--tinta), inset 0 -3px 0 var(--hoja); }
+.boton--rojo{ background:var(--rojo); color:#FFF; box-shadow:0 -3px 0 var(--tinta), 0 3px 0 var(--tinta), -3px 0 0 var(--tinta), 3px 0 0 var(--tinta), inset 0 -3px 0 var(--rojo-osc); }
+.estado{ text-align:center; padding:28px 14px; font-size:1.4rem; }
+.toast{
+  position:fixed; bottom:18px; left:50%; transform:translateX(-50%);
+  background:var(--tinta); color:var(--papel); padding:8px 16px; font-size:1.25rem;
+  box-shadow:0 -3px 0 var(--miel), 0 3px 0 var(--miel), -3px 0 0 var(--miel), 3px 0 0 var(--miel);
+  z-index:50;
+}
+[hidden]{ display:none !important; }
+</style>
+</head>
+<body>
+<nav class="nav" aria-label="Panel de organizadores">
+  <a href="index.html">Mensajes</a>
+  <a href="confirmacion.html" class="activo">Invitados</a>
+  <a href="invitacion.html" target="_blank" rel="noopener">Ver invitación</a>
+</nav>
+
+<div class="envoltura">
+  <header class="caja">
+    <div>
+      <p class="sub">Panel de organizadores · Sebastian Amir</p>
+      <h1><img src="img/greatball.png" alt="">Invitados confirmados</h1>
+    </div>
+    <div class="acciones">
+      <span id="indicador-vivo"></span>
+      <button class="boton boton--verde" id="btn-copiar-inv">Copiar link de invitación</button>
+      <button class="boton" id="btn-actualizar">Actualizar</button>
+    </div>
+  </header>
+
+  <section class="caja resumen" id="resumen"></section>
+
+  <section class="caja barra">
+    <input type="text" id="buscar" placeholder="Buscar por nombre o teléfono...">
+    <select id="orden" aria-label="Ordenar">
+      <option value="recientes">Más recientes</option>
+      <option value="nombre">Nombre A–Z</option>
+      <option value="personas">Más personas</option>
+    </select>
+    <div class="chips" id="filtros"></div>
+  </section>
+
+  <div class="caja estado" id="estado">Cargando invitados...</div>
+  <section class="lista" id="lista" hidden></section>
+</div>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+const URL_API = (window.AJUSTES && AJUSTES.urlAppsScript) || "";
+const $ = (id) => document.getElementById(id);
+const esc = (t) => { const d = document.createElement("div"); d.textContent = t || ""; return d.innerHTML; };
+const norm = (t) => (t || "").trim().toUpperCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/\s+/g, " ");
+
+let invitados = [], filtro = "todos", ultimaFirma = "", pedido = 0;
+
+function toast(msg) {
+  $("toast").textContent = msg;
+  $("toast").hidden = false;
+  clearTimeout(toast._t);
+  toast._t = setTimeout(() => { $("toast").hidden = true; }, 2200);
+}
+function linkPase(id) {
+  return new URL("mi-confirmacion.html?id=" + encodeURIComponent(id), location.href).href;
+}
+function linkWA(inv) {
+  let tel = (inv.telefono || "").replace(/\D/g, "");
+  if (!tel) return "";
+  if (tel.length === 10) tel = "52" + tel;
+  const txt = `¡Hola ${inv.nombre}! Gracias por confirmar al baby shower de Sebastian Amir. Aquí está tu pase y el mapa: ${linkPase(inv.id)}`;
+  return `https://wa.me/${tel}?text=${encodeURIComponent(txt)}`;
+}
+function fmtFecha(iso) {
+  if (!iso) return "";
+  const d = new Date(iso);
+  return isNaN(d) ? "" : d.toLocaleDateString("es-MX", { day: "numeric", month: "short" });
+}
+
+function pintarFiltros() {
+  const ops = [["todos", "Todos"], ["mensaje", "Con mensaje"], ["duplicados", "Posibles duplicados"]];
+  $("filtros").innerHTML = ops.map(([k, l]) => `<button type="button" class="chip ${filtro === k ? "on" : ""}" data-f="${k}">${l}</button>`).join("");
+  $("filtros").querySelectorAll("[data-f]").forEach((b) => {
+    b.onclick = () => { filtro = b.dataset.f; pintarFiltros(); pintarLista(); };
+  });
+}
+
+function pintarResumen() {
+  const personas = invitados.reduce((s, i) => s + (i.total || 0), 0);
+  const adultos = invitados.reduce((s, i) => s + (i.adultos || 0), 0);
+  const ninos = invitados.reduce((s, i) => s + (i.ninos || 0), 0);
+  const conMsg = invitados.filter((i) => i.mensaje && i.mensaje.trim()).length;
+  $("resumen").innerHTML = `
+    <div class="dato"><b>${invitados.length}</b><span>Registros</span></div>
+    <div class="dato"><b>${personas}</b><span>Personas</span></div>
+    <div class="dato"><b>${adultos}</b><span>Adultos</span></div>
+    <div class="dato"><b>${ninos}</b><span>Niños -12</span></div>
+    <div class="dato"><b>${conMsg}</b><span>Mensajes</span></div>
+  `;
+}
+
+function pintarLista() {
+  const cuenta = {};
+  invitados.forEach((i) => { const k = norm(i.nombre); cuenta[k] = (cuenta[k] || 0) + 1; });
+
+  const q = norm($("buscar").value);
+  const orden = $("orden").value;
+  let arr = invitados.slice();
+  if (q) arr = arr.filter((i) => norm(i.nombre).includes(q) || (i.telefono || "").includes($("buscar").value.trim()));
+  if (filtro === "mensaje") arr = arr.filter((i) => i.mensaje && i.mensaje.trim());
+  if (filtro === "duplicados") arr = arr.filter((i) => cuenta[norm(i.nombre)] > 1);
+  arr.sort((a, b) =>
+    orden === "nombre" ? a.nombre.localeCompare(b.nombre, "es") :
+    orden === "personas" ? (b.total - a.total) || a.nombre.localeCompare(b.nombre, "es") :
+    String(b.fecha || "").localeCompare(String(a.fecha || ""))
+  );
+
+  if (!arr.length) {
+    $("lista").hidden = true;
+    $("estado").hidden = false;
+    $("estado").textContent = invitados.length ? "Sin resultados con ese filtro." : "Todavía nadie ha confirmado. Comparte la invitación para empezar.";
+    return;
+  }
+  $("estado").hidden = true;
+  $("lista").hidden = false;
+  $("lista").innerHTML = arr.map((i) => {
+    const dup = cuenta[norm(i.nombre)] > 1;
+    const wa = linkWA(i);
+    const desglose = `${i.adultos || 0} adulto${i.adultos === 1 ? "" : "s"}${i.ninos ? ` · ${i.ninos} niño${i.ninos === 1 ? "" : "s"}` : ""}`;
+    return `
+      <article class="card ${dup ? "dup" : ""}">
+        <div class="card-head">
+          <p class="card-nombre">${esc(i.nombre)}${dup ? `<span class="badge">¿dup?</span>` : ""}</p>
+          <button type="button" class="boton boton--rojo" data-del="${esc(i.id)}" data-nom="${esc(i.nombre)}" title="Eliminar">X</button>
+        </div>
+        <p class="meta"><b>${i.total}</b> persona${i.total === 1 ? "" : "s"} · ${desglose}</p>
+        ${i.telefono ? `<p class="meta">Tel: ${esc(i.telefono)}</p>` : ""}
+        ${i.fecha ? `<p class="meta">Confirmó: ${fmtFecha(i.fecha)}</p>` : ""}
+        ${i.mensaje ? `<p class="msg">«${esc(i.mensaje)}»</p>` : ""}
+        <div class="card-acciones">
+          ${wa ? `<a class="boton" href="${wa}" target="_blank" rel="noopener">WhatsApp</a>` : ""}
+          <button type="button" class="boton boton--verde" data-cp="${esc(i.id)}">Copiar pase</button>
+          <a class="boton boton--verde" href="${linkPase(i.id)}" target="_blank" rel="noopener">Ver</a>
+        </div>
+      </article>`;
+  }).join("");
+
+  $("lista").querySelectorAll("[data-cp]").forEach((b) => {
+    b.onclick = () => navigator.clipboard.writeText(linkPase(b.dataset.cp))
+      .then(() => toast("Link del pase copiado"))
+      .catch(() => prompt("Copia el link:", linkPase(b.dataset.cp)));
+  });
+  $("lista").querySelectorAll("[data-del]").forEach((b) => {
+    b.onclick = async () => {
+      if (!confirm(`¿Eliminar a "${b.dataset.nom}" de la lista?`)) return;
+      b.disabled = true;
+      try {
+        const r = await fetch(URL_API, { method: "POST", headers: { "Content-Type": "text/plain" }, body: JSON.stringify({ accion: "eliminarInvitado", id: b.dataset.del }) });
+        const d = await r.json();
+        if (!d.ok) throw new Error(d.error || "Error");
+        toast(`Se eliminó a ${b.dataset.nom}`);
+        cargar(true);
+      } catch (e) { alert("No se pudo eliminar: " + e.message); b.disabled = false; }
+    };
+  });
+}
+
+let vivo = null;
+async function cargar(silencioso) {
+  const mio = ++pedido;
+  if (!URL_API || URL_API.startsWith("PEGA_AQUI")) {
+    $("estado").hidden = false;
+    $("lista").hidden = true;
+    $("estado").textContent = "Falta configurar ajustes.js: pega la URL /exec de tu Google Apps Script (ver CONFIGURACION.md).";
+    return;
+  }
+  if (location.protocol === "file:") {
+    $("estado").hidden = false;
+    $("lista").hidden = true;
+    $("estado").textContent = "Abre este panel desde internet (GitHub Pages / Netlify). El navegador bloquea consultas desde file://.";
+    return;
+  }
+  if (!silencioso) $("estado").textContent = "Cargando invitados...";
+  const r = await fetch(URL_API + "?accion=invitados");
+  const d = await r.json();
+  if (mio !== pedido) return;
+  if (!d.ok) throw new Error(d.error || "Respuesta inválida");
+  const firma = JSON.stringify(d.invitados);
+  if (vivo) vivo.marcar();
+  if (silencioso && firma === ultimaFirma) return;
+  ultimaFirma = firma;
+  invitados = d.invitados || [];
+  pintarResumen();
+  pintarLista();
+}
+
+$("btn-copiar-inv").onclick = () => {
+  const url = new URL("invitacion.html", location.href).href;
+  navigator.clipboard.writeText(url).then(() => toast("Link de la invitación copiado")).catch(() => prompt("Copia el link:", url));
+};
+$("btn-actualizar").onclick = () => cargar(false).catch((e) => { $("estado").textContent = "Error al conectar: " + e.message; });
+$("buscar").oninput = pintarLista;
+$("orden").onchange = pintarLista;
+
+pintarFiltros();
+pintarResumen();
+if (URL_API && !URL_API.startsWith("PEGA_AQUI") && location.protocol !== "file:") {
+  vivo = EnVivo.iniciar({ contenedor: $("indicador-vivo"), actualizar: () => cargar(true), cada: 20 });
+}
+cargar(false).catch((e) => { $("estado").textContent = "Error al conectar: " + e.message; });
+</script>
+</body>
+</html>

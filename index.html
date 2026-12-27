@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mensajes · Baby shower de Sebastian Amir</title>
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Panel de organizadores · Baby shower de Sebastian Amir">
+<meta property="og:description" content="Invitados y mensajes del baby shower.">
+<meta property="og:url" content="https://lafalh.github.io/babyshower-sebastian-amir/">
+<meta property="og:image" content="https://lafalh.github.io/babyshower-sebastian-amir/img/vista-previa-panel.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="es_MX">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/pokeball.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jersey+10&display=swap" rel="stylesheet">
+<script src="ajustes.js"></script>
+<script src="en-vivo.js"></script>
+<style>
+:root{
+  --tinta:#263B27; --papel:#FFFDF4; --crema-2:#F4F2E4;
+  --hoja:#73B55E; --hoja-cla:#DDF3CF; --hoja-osc:#4B7F3E;
+  --miel:#FFE07D; --miel-osc:#D4A137; --rojo:#D94E41;
+}
+*{ box-sizing:border-box; margin:0; padding:0; }
+body{
+  font-family:"Jersey 10", ui-monospace, monospace;
+  font-size:1.42rem; line-height:1.25; color:var(--tinta);
+  background:#98C860 url(img/fondo_bosque.png) repeat;
+  background-size:96px 96px; image-rendering:pixelated;
+  min-height:100svh; padding-bottom:54px;
+}
+.nav{ display:flex; background:var(--tinta); box-shadow:0 4px 0 rgba(0,0,0,.22); }
+.nav a{
+  flex:1; text-align:center; padding:12px 6px; color:var(--papel); text-decoration:none;
+  font-size:1.35rem; border-right:2px solid var(--hoja-osc);
+}
+.nav a:last-child{ border-right:none; }
+.nav a.activo, .nav a:hover{ background:var(--hoja); color:var(--tinta); }
+
+.envoltura{ max-width:960px; margin:0 auto; padding:20px 14px; display:grid; gap:20px; }
+.caja{
+  background:var(--papel); padding:20px 18px; text-align:center;
+  box-shadow:0 0 0 3px var(--hoja), 0 -5px 0 var(--tinta), 0 5px 0 var(--tinta), -5px 0 0 var(--tinta), 5px 0 0 var(--tinta), 0 10px 0 rgba(30,48,28,.22);
+}
+h1{ font-size:2.3rem; font-weight:400; display:inline-flex; align-items:center; gap:10px; }
+h1 img{ width:32px; height:32px; image-rendering:pixelated; }
+.sub{ color:var(--hoja-osc); font-size:1.2rem; }
+.resumen{ display:flex; justify-content:center; gap:16px; flex-wrap:wrap; margin-top:12px; }
+.dato{ background:var(--hoja-cla); padding:8px 18px; min-width:130px; box-shadow:0 0 0 3px var(--hoja); }
+.dato b{ font-weight:400; display:block; font-size:2.2rem; line-height:1; }
+.dato span{ font-size:1.1rem; color:var(--hoja-osc); }
+.acciones{ display:flex; justify-content:center; align-items:center; gap:10px; flex-wrap:wrap; margin-top:12px; }
+
+.boton{
+  display:inline-flex; align-items:center; justify-content:center; min-height:42px;
+  padding:4px 16px; font:400 1.35rem "Jersey 10", monospace; color:var(--tinta);
+  background:var(--miel); border:0; cursor:pointer;
+  box-shadow:0 -3px 0 var(--tinta), 0 3px 0 var(--tinta), -3px 0 0 var(--tinta), 3px 0 0 var(--tinta), inset 0 -3px 0 var(--miel-osc);
+}
+.boton--verde{ background:var(--hoja-cla); box-shadow:0 -3px 0 var(--tinta), 0 3px 0 var(--tinta), -3px 0 0 var(--tinta), 3px 0 0 var(--tinta), inset 0 -3px 0 var(--hoja); }
+
+/* Carrusel de mensajes */
+.carrusel{ max-width:540px; margin:0 auto; }
+.carta-destacada{
+  background:var(--crema-2); padding:26px 22px; min-height:190px;
+  display:flex; flex-direction:column; justify-content:center; gap:12px;
+  box-shadow:0 0 0 3px var(--hoja), 0 -4px 0 var(--tinta), 0 4px 0 var(--tinta), -4px 0 0 var(--tinta), 4px 0 0 var(--tinta);
+}
+.carta-destacada .texto{ font-size:1.65rem; }
+.carta-destacada .firma{ color:var(--hoja-osc); font-size:1.35rem; }
+.controles{ display:flex; justify-content:center; align-items:center; gap:14px; margin-top:12px; }
+
+/* Muro de todos los mensajes */
+.buscador{
+  width:100%; max-width:380px; min-height:42px; padding:6px 12px; margin:8px auto 14px; display:block;
+  font:400 1.35rem "Jersey 10", monospace; color:var(--tinta);
+  background:var(--crema-2); border:0;
+  box-shadow:0 -3px 0 var(--tinta), 0 3px 0 var(--tinta), -3px 0 0 var(--tinta), 3px 0 0 var(--tinta);
+}
+.muro{ display:grid; grid-template-columns:repeat(auto-fill, minmax(240px,1fr)); gap:12px; text-align:left; }
+.nota{
+  background:var(--crema-2); padding:14px;
+  box-shadow:0 0 0 3px var(--hoja);
+  display:flex; flex-direction:column; gap:8px;
+}
+.nota blockquote{ font-size:1.35rem; }
+.nota figcaption{ color:var(--hoja-osc); font-size:1.18rem; margin-top:auto; }
+[hidden]{ display:none !important; }
+</style>
+</head>
+<body>
+<nav class="nav" aria-label="Panel de organizadores">
+  <a href="index.html" class="activo">Mensajes</a>
+  <a href="confirmacion.html">Invitados</a>
+  <a href="invitacion.html" target="_blank" rel="noopener">Ver invitación</a>
+</nav>
+
+<div class="envoltura">
+  <header class="caja">
+    <p class="sub">Panel de organizadores · Sebastian Amir</p>
+    <h1><img src="img/nestball.png" alt="">Mensajes y buenos deseos</h1>
+    <div class="resumen" id="resumen"></div>
+    <div class="acciones">
+      <span id="indicador-vivo"></span>
+      <button class="boton" id="btn-actualizar">Actualizar</button>
+    </div>
+  </header>
+
+  <section class="caja" id="estado">Cargando mensajes...</section>
+
+  <section class="caja" id="seccion-carrusel" hidden>
+    <div class="carrusel">
+      <div class="carta-destacada">
+        <img src="img/pokeball.png" alt="" style="width:26px;height:26px;margin:0 auto;image-rendering:pixelated;">
+        <p class="texto" id="c-texto"></p>
+        <p class="firma" id="c-firma"></p>
+      </div>
+      <div class="controles" id="c-controles">
+        <button class="boton boton--verde" id="btn-prev" aria-label="Mensaje anterior">◀</button>
+        <span id="c-ind"></span>
+        <button class="boton boton--verde" id="btn-next" aria-label="Mensaje siguiente">▶</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="caja" id="seccion-muro" hidden>
+    <h2 style="font-weight:400; font-size:1.9rem;">Todos los mensajes</h2>
+    <input type="text" class="buscador" id="buscar" placeholder="Buscar mensaje o nombre...">
+    <div class="muro" id="muro"></div>
+    <p id="sin-res" hidden style="margin-top:10px; color:var(--hoja-osc);">Sin coincidencias.</p>
+  </section>
+</div>
+
+<script>
+const URL_API = (window.AJUSTES && AJUSTES.urlAppsScript) || "";
+const $ = (id) => document.getElementById(id);
+const esc = (t) => { const d = document.createElement("div"); d.textContent = t || ""; return d.innerHTML; };
+const norm = (t) => (t || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+
+let mensajes = [], idx = 0, ultimaFirma = "", pedido = 0, vivo = null;
+
+function fmtFecha(iso) {
+  if (!iso) return "";
+  const d = new Date(iso);
+  return isNaN(d) ? "" : d.toLocaleDateString("es-MX", { day: "numeric", month: "short" });
+}
+
+function pintarCarrusel() {
+  if (!mensajes.length) { $("seccion-carrusel").hidden = true; return; }
+  $("seccion-carrusel").hidden = false;
+  idx = ((idx % mensajes.length) + mensajes.length) % mensajes.length;
+  const m = mensajes[idx];
+  $("c-texto").textContent = `«${m.mensaje}»`;
+  $("c-firma").textContent = `— ${m.nombre}${m.fecha ? " · " + fmtFecha(m.fecha) : ""}`;
+  $("c-ind").textContent = `${idx + 1} / ${mensajes.length}`;
+  $("c-controles").hidden = mensajes.length < 2;
+}
+
+function pintarMuro() {
+  const q = norm($("buscar").value.trim());
+  const filt = q ? mensajes.filter((m) => norm(m.mensaje + " " + m.nombre).includes(q)) : mensajes;
+  $("muro").innerHTML = filt.map((m) => `
+    <figure class="nota">
+      <blockquote>«${esc(m.mensaje)}»</blockquote>
+      <figcaption>— ${esc(m.nombre)}${m.fecha ? " · " + fmtFecha(m.fecha) : ""}</figcaption>
+    </figure>`).join("");
+  $("sin-res").hidden = filt.length > 0 || !q;
+}
+
+async function cargar(silencioso) {
+  const mio = ++pedido;
+  if (!URL_API || URL_API.startsWith("PEGA_AQUI")) {
+    $("estado").hidden = false;
+    $("estado").textContent = "Falta configurar ajustes.js: pega la URL /exec de tu Google Apps Script (ver CONFIGURACION.md).";
+    return;
+  }
+  if (location.protocol === "file:") {
+    $("estado").hidden = false;
+    $("estado").textContent = "Abre este panel desde internet (GitHub Pages / Netlify). El navegador bloquea consultas desde file://.";
+    return;
+  }
+  const r = await fetch(URL_API + "?accion=invitados");
+  const d = await r.json();
+  if (mio !== pedido) return;
+  if (!d.ok) throw new Error(d.error || "Error");
+  const inv = d.invitados || [];
+  const conMsg = inv.filter((i) => i.mensaje && i.mensaje.trim());
+  const firma = JSON.stringify(inv);
+  if (vivo) vivo.marcar();
+  if (silencioso && firma === ultimaFirma) return;
+  ultimaFirma = firma;
+  mensajes = conMsg;
+  $("resumen").innerHTML = `
+    <div class="dato"><b>${conMsg.length}</b><span>Mensajes</span></div>
+    <div class="dato"><b>${inv.length}</b><span>Confirmaron</span></div>
+  `;
+  if (!conMsg.length) {
+    $("estado").hidden = false;
+    $("estado").textContent = "Todavía no hay mensajes. Aparecerán aquí en cuanto los invitados escriban uno al confirmar.";
+    $("seccion-carrusel").hidden = true;
+    $("seccion-muro").hidden = true;
+    return;
+  }
+  $("estado").hidden = true;
+  $("seccion-muro").hidden = false;
+  pintarCarrusel();
+  pintarMuro();
+}
+
+$("btn-prev").onclick = () => { idx--; pintarCarrusel(); };
+$("btn-next").onclick = () => { idx++; pintarCarrusel(); };
+document.addEventListener("keydown", (e) => {
+  if ($("seccion-carrusel").hidden) return;
+  if (e.key === "ArrowLeft") { idx--; pintarCarrusel(); }
+  if (e.key === "ArrowRight") { idx++; pintarCarrusel(); }
+});
+$("buscar").oninput = pintarMuro;
+$("btn-actualizar").onclick = () => cargar(false).catch((e) => { $("estado").textContent = "Error: " + e.message; });
+
+if (URL_API && !URL_API.startsWith("PEGA_AQUI") && location.protocol !== "file:") {
+  vivo = EnVivo.iniciar({ contenedor: $("indicador-vivo"), actualizar: () => cargar(true), cada: 20 });
+}
+cargar(false).catch((e) => { $("estado").textContent = "Error al conectar: " + e.message; });
+</script>
+</body>
+</html>

@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mi confirmación · Baby shower de Sebastian Amir</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="img/pokeball.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jersey+10&display=swap" rel="stylesheet">
+<script src="ajustes.js"></script>
+<style>
+:root{
+  --tinta:#263B27; --papel:#FFFDF4; --crema-2:#F4F2E4;
+  --hoja:#73B55E; --hoja-cla:#DDF3CF; --hoja-osc:#4B7F3E;
+  --miel:#FFE07D; --miel-osc:#D4A137; --rojo:#D94E41;
+}
+*{ box-sizing:border-box; margin:0; padding:0; }
+body{
+  font-family:"Jersey 10", ui-monospace, monospace;
+  font-size:1.5rem; line-height:1.22; color:var(--tinta);
+  background:#98C860 url(img/fondo_bosque.png) repeat;
+  background-size:96px 96px; image-rendering:pixelated;
+  min-height:100svh; padding:24px 14px 48px; text-align:center;
+}
+.envoltura{ max-width:480px; margin:0 auto; display:grid; gap:20px; }
+.caja{
+  background:var(--papel); padding:22px 18px;
+  box-shadow:0 0 0 3px var(--hoja), 0 -6px 0 var(--tinta), 0 6px 0 var(--tinta), -6px 0 0 var(--tinta), 6px 0 0 var(--tinta), 0 12px 0 rgba(30,48,28,.24);
+}
+h1{ font-size:2.4rem; font-weight:400; color:var(--tinta); line-height:1; margin:6px 0; }
+h2{ font-size:1.85rem; font-weight:400; color:var(--hoja-osc); margin-bottom:8px; }
+.sub{ color:var(--hoja-osc); font-size:1.25rem; }
+.icono-ball{ width:36px; height:36px; margin:0 auto 6px; image-rendering:pixelated; }
+.poke-duo{ display:flex; justify-content:center; align-items:flex-end; gap:18px; margin-bottom:-8px; }
+.poke-duo img{ image-rendering:pixelated; height:64px; width:auto; }
+.resumen{
+  display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin:14px 0 10px;
+}
+.resumen div{ background:var(--hoja-cla); padding:8px 4px; box-shadow:0 0 0 3px var(--hoja); }
+.resumen b{ font-weight:400; display:block; font-size:2.2rem; line-height:1; }
+.resumen span{ font-size:1.1rem; color:var(--hoja-osc); }
+.mensaje-box{
+  background:var(--crema-2); padding:12px; margin-top:10px; font-size:1.35rem;
+  box-shadow:0 0 0 3px var(--hoja); text-align:left;
+}
+.mapa{
+  width:100%; height:200px; border:0; margin:12px 0 8px;
+  box-shadow:0 0 0 3px var(--hoja), 0 -4px 0 var(--tinta), 0 4px 0 var(--tinta), -4px 0 0 var(--tinta), 4px 0 0 var(--tinta);
+}
+.boton{
+  display:inline-flex; align-items:center; justify-content:center; min-height:44px;
+  padding:6px 18px; margin:6px 4px; text-decoration:none; color:var(--tinta);
+  background:var(--miel); font:400 1.45rem "Jersey 10", monospace; border:0; cursor:pointer;
+  box-shadow:0 -4px 0 var(--tinta), 0 4px 0 var(--tinta), -4px 0 0 var(--tinta), 4px 0 0 var(--tinta), inset 0 -4px 0 var(--miel-osc);
+}
+.boton--verde{ background:var(--hoja-cla); box-shadow:0 -4px 0 var(--tinta), 0 4px 0 var(--tinta), -4px 0 0 var(--tinta), 4px 0 0 var(--tinta), inset 0 -4px 0 var(--hoja); }
+[hidden]{ display:none !important; }
+</style>
+</head>
+<body>
+<div class="envoltura">
+  <div>
+    <div class="poke-duo">
+      <img src="img/pikachu.gif" alt="Pikachu">
+      <img src="img/squirtle.gif" alt="Squirtle">
+    </div>
+    <div class="caja">
+      <img class="icono-ball" src="img/pokeball.png" alt="">
+      <p class="sub">Pase confirmado · Baby shower</p>
+      <h1>Sebastian Amir</h1>
+      <p id="estado" style="margin-top:8px;">Buscando tu confirmación...</p>
+    </div>
+  </div>
+
+  <div id="detalle" hidden style="display:grid; gap:20px;">
+    <section class="caja">
+      <p class="sub">Invitado(a)</p>
+      <h2 id="inv-nombre" style="font-size:2.2rem; color:var(--tinta);"></h2>
+      <div class="resumen">
+        <div><b id="inv-total">0</b><span>Total</span></div>
+        <div><b id="inv-adultos">0</b><span>Adultos</span></div>
+        <div><b id="inv-ninos">0</b><span>Niños -12</span></div>
+      </div>
+      <div class="mensaje-box" id="inv-mensaje-wrap" hidden>
+        <p class="sub" style="margin-bottom:2px;">Tu mensaje:</p>
+        <p id="inv-mensaje"></p>
+      </div>
+    </section>
+
+    <section class="caja">
+      <h2>Detalles del evento</h2>
+      <p>Sábado, 9 de enero de 2027</p>
+      <p style="font-size:1.75rem; margin-top:6px;">Salón Santa Cruz</p>
+      <iframe class="mapa" src="https://www.google.com/maps?q=19.255571,-98.9039583&z=16&output=embed" loading="lazy" title="Mapa de Salón Santa Cruz"></iframe>
+      <div>
+        <a class="boton" href="https://maps.app.goo.gl/4AHgRZuXenLhhQXRA" target="_blank" rel="noopener">Cómo llegar</a>
+        <a class="boton boton--verde" href="https://waze.com/ul?q=19.255571,-98.9039583&navigate=yes" target="_blank" rel="noopener">Waze</a>
+      </div>
+    </section>
+
+    <div style="text-align:center;">
+      <a class="boton boton--verde" href="invitacion.html">Volver a la invitación</a>
+    </div>
+  </div>
+</div>
+
+<script>
+const URL_API = (window.AJUSTES && AJUSTES.urlAppsScript) || "";
+const $ = (id) => document.getElementById(id);
+const params = new URLSearchParams(location.search);
+const idParam = params.get("id");
+const nombreParam = params.get("invitado") || params.get("nombre");
+
+function mostrar(inv) {
+  $("inv-nombre").textContent = inv.nombre;
+  $("inv-total").textContent = inv.total || (inv.adultos + inv.ninos);
+  $("inv-adultos").textContent = inv.adultos || 0;
+  $("inv-ninos").textContent = inv.ninos || 0;
+  if (inv.mensaje && inv.mensaje.trim()) {
+    $("inv-mensaje").textContent = `«${inv.mensaje}»`;
+    $("inv-mensaje-wrap").hidden = false;
+  }
+  $("estado").textContent = "¡Tu lugar está listo!";
+  $("detalle").hidden = false;
+}
+
+async function cargar() {
+  if (!idParam && !nombreParam) {
+    $("estado").textContent = "Este link no incluye tu identificador. Abre tu enlace personal de confirmación.";
+    return;
+  }
+  // Intento 1: leer desde el mismo celular (útil si aún no se conecta Apps Script)
+  try {
+    const local = JSON.parse(localStorage.getItem("baby-sebastian-invitado") || "null");
+    if (local && ((idParam && local.id === idParam) || (!idParam && nombreParam && local.nombre.toLowerCase() === nombreParam.toLowerCase()))) {
+      mostrar(Object.assign({ total: (local.adultos || 0) + (local.ninos || 0) }, local));
+    }
+  } catch (e) {}
+
+  if (!URL_API || URL_API.startsWith("PEGA_AQUI") || location.protocol === "file:") {
+    if ($("detalle").hidden) {
+      $("estado").textContent = "Conecta tu Google Apps Script en ajustes.js para consultar pases en línea.";
+    }
+    return;
+  }
+  try {
+    const res = await fetch(URL_API + "?accion=invitados");
+    const data = await res.json();
+    if (!data.ok) throw new Error("Respuesta inválida");
+    const norm = (t) => (t || "").trim().toUpperCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+    const inv = data.invitados.find((i) => idParam ? i.id === idParam : norm(i.nombre) === norm(nombreParam));
+    if (!inv) {
+      if ($("detalle").hidden) $("estado").textContent = "No encontramos una confirmación con ese enlace.";
+      return;
+    }
+    mostrar(inv);
+  } catch (e) {
+    if ($("detalle").hidden) $("estado").textContent = "No se pudo conectar en este momento. Intenta de nuevo.";
+  }
+}
+cargar();
+</script>
+</body>
+</html>

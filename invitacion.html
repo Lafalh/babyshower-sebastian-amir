@@ -1,0 +1,1072 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Baby shower de Sebastian Amir</title>
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Baby shower de Sebastian Amir">
+<meta property="og:description" content="Sábado 9 de enero de 2027 · Salón Santa Cruz. ¡Ábrela y confirma tu asistencia!">
+<meta property="og:url" content="https://lafalh.github.io/babyshower-sebastian-amir/invitacion.html">
+<meta property="og:image" content="https://lafalh.github.io/babyshower-sebastian-amir/img/vista-previa.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="es_MX">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/pokeball.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jersey+10&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/pokeball_abierta.png">
+<script src="ajustes.js"></script>
+<style>
+/* Sprites animados oficiales (transparente sin pérdida) + fondos Pokémon Emerald Box System (Previous/TSR) + Pokéballs (witw). */
+:root{
+  --tinta:#263B27;
+  --papel:#FFFDF4;
+  --crema-2:#F4F2E4;
+  --hoja:#73B55E;
+  --hoja-cla:#DDF3CF;
+  --hoja-osc:#4B7F3E;
+  --miel:#FFE07D;
+  --miel-osc:#D4A137;
+  --rojo:#D94E41;
+  --rojo-osc:#A83329;
+  --madera:#8D6E3C;
+  --madera-osc:#5D4724;
+  --fondo-color:#98C860;
+}
+body[data-fondo="pasto"]{
+  --hoja:#8AB048;
+  --hoja-cla:#EAF3CB;
+  --hoja-osc:#5B7A27;
+  --fondo-color:#B0C858;
+}
+
+*{ box-sizing:border-box; margin:0; padding:0; }
+html{ scroll-behavior:smooth; }
+body{
+  font-family:"Jersey 10", ui-monospace, monospace;
+  font-size:1.55rem;
+  line-height:1.22;
+  color:var(--tinta);
+  background-color:var(--fondo-color);
+  background-repeat:repeat;
+  image-rendering:pixelated;
+  text-align:center;
+  min-height:100svh;
+  overflow-x:hidden;
+}
+body[data-fondo="bosque"]{
+  background-image:url(img/fondo_bosque.png);
+  background-size:96px 96px;
+}
+body[data-fondo="pasto"]{
+  background-image:url(img/fondo_pasto.png);
+  background-size:192px 208px;
+}
+
+[hidden]{ display:none !important; }
+img{ image-rendering:pixelated; display:block; user-select:none; -webkit-user-drag:none; }
+h1{ font-size:clamp(2.9rem, 13.5vw, 4.4rem); line-height:.92; font-weight:400; overflow-wrap:anywhere; margin:6px 0 6px; color:var(--tinta); text-shadow:3px 3px 0 var(--hoja-cla); }
+h2{
+  font-weight:400;
+  font-size:2.05rem;
+  line-height:1.15;
+  margin-bottom:12px;
+  text-wrap:balance;
+}
+h2 .icono-titulo{
+  width:30px;
+  height:30px;
+  display:inline-block;
+  vertical-align:-5px;
+  margin-right:8px;
+}
+#fecha{ text-wrap:balance; }
+:focus-visible{ outline:4px solid var(--rojo); outline-offset:4px; }
+
+/* Marco pixelado estilo caja GBA */
+.caja{
+  background:var(--papel);
+  margin:0 8px;
+  padding:22px 18px;
+  position:relative;
+  box-shadow:
+    0 0 0 3px var(--hoja),
+    0 -6px 0 0 var(--tinta),
+    0 6px 0 0 var(--tinta),
+    -6px 0 0 0 var(--tinta),
+    6px 0 0 0 var(--tinta),
+    0 12px 0 0 rgba(30,48,28,.26);
+}
+
+.boton{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  min-height:48px;
+  margin:10px 4px 4px;
+  padding:8px 20px;
+  font:400 1.55rem "Jersey 10", monospace;
+  color:var(--tinta);
+  background:var(--miel);
+  border:0;
+  text-decoration:none;
+  cursor:pointer;
+  box-shadow:
+    0 -4px 0 var(--tinta),
+    0 4px 0 var(--tinta),
+    -4px 0 0 var(--tinta),
+    4px 0 0 var(--tinta),
+    inset 0 -5px 0 var(--miel-osc),
+    inset 0 3px 0 #FFF4BD;
+  transition:transform .08s steps(2);
+}
+.boton:hover{ background:#FFF0A8; }
+.boton:active{ transform:translateY(3px); box-shadow:0 -4px 0 var(--tinta), 0 4px 0 var(--tinta), -4px 0 0 var(--tinta), 4px 0 0 var(--tinta), inset 0 -2px 0 var(--miel-osc); }
+.boton[disabled]{ opacity:.55; cursor:not-allowed; transform:none; }
+.boton .mano{ width:22px; height:auto; display:none; animation:apunta .6s steps(2) infinite; }
+.boton:hover .mano, .boton:focus-visible .mano{ display:block; }
+@keyframes apunta{ 50%{ transform:translateX(-3px); } }
+
+.boton--rojo{
+  background:var(--rojo);
+  color:#FFFDF4;
+  box-shadow:
+    0 -4px 0 var(--tinta),
+    0 4px 0 var(--tinta),
+    -4px 0 0 var(--tinta),
+    4px 0 0 var(--tinta),
+    inset 0 -5px 0 var(--rojo-osc),
+    inset 0 3px 0 #F2857A;
+}
+.boton--rojo:hover{ background:#E65F52; }
+
+.boton--verde{
+  background:var(--hoja-cla);
+  color:var(--tinta);
+  box-shadow:
+    0 -4px 0 var(--tinta),
+    0 4px 0 var(--tinta),
+    -4px 0 0 var(--tinta),
+    4px 0 0 var(--tinta),
+    inset 0 -5px 0 var(--hoja);
+}
+.boton--verde:hover{ background:#EBFAD9; }
+
+.fila-botones{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:8px;
+  margin-top:10px;
+}
+
+.boton-mini{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding:5px 12px;
+  font:400 1.2rem "Jersey 10", monospace;
+  color:var(--tinta);
+  background:rgba(255,253,244,.94);
+  border:0;
+  cursor:pointer;
+  box-shadow:0 -3px 0 var(--tinta), 0 3px 0 var(--tinta), -3px 0 0 var(--tinta), 3px 0 0 var(--tinta);
+}
+.boton-mini:hover{ background:#FFF; }
+
+/* ===================== PORTADA ===================== */
+#portada{
+  min-height:100svh;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:22px;
+  padding:28px 18px;
+}
+.portada-banner{
+  width:min(100%, 372px);
+  padding:4px;
+  background:var(--madera);
+  box-shadow:
+    0 -4px 0 var(--madera-osc),
+    0 4px 0 var(--madera-osc),
+    -4px 0 0 var(--madera-osc),
+    4px 0 0 var(--madera-osc),
+    0 10px 0 rgba(30,48,28,.22);
+}
+.portada-banner img{ width:100%; height:auto; }
+.portada-letrero{ max-width:360px; width:100%; }
+.portada-letrero .sub{ font-size:1.25rem; color:var(--hoja-osc); margin-top:4px; }
+
+.pokeball-wrap{
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  cursor:pointer;
+  background:none;
+  border:0;
+  padding:8px 18px 2px;
+}
+.pokeball-wrap:focus-visible{ outline:4px dashed var(--papel); outline-offset:8px; }
+.pokeball-img{
+  width:144px;
+  height:144px;
+  transform-origin:50% 82%;
+  animation:tambalea 2.2s steps(1) infinite;
+  position:relative;
+  z-index:2;
+  filter:drop-shadow(0 6px 0 rgba(30,52,28,.2));
+}
+.pokeball-sombra{
+  width:104px;
+  height:24px;
+  margin-top:-22px;
+  opacity:.85;
+}
+.destellos{ position:absolute; inset:0; pointer-events:none; opacity:0; }
+.destellos span{ position:absolute; width:10px; height:10px; background:#FFF; box-shadow:0 0 0 2px var(--miel); }
+.destellos span:nth-child(1){ top:14%; left:10%; }
+.destellos span:nth-child(2){ top:8%; right:14%; }
+.destellos span:nth-child(3){ top:45%; left:0; }
+.destellos span:nth-child(4){ top:42%; right:2%; }
+
+#portada.abriendo .pokeball-img{ animation:sacude-rapido .32s steps(2) 2; }
+#portada.abriendo .destellos{ opacity:1; animation:estalla .7s steps(4) forwards; }
+#portada.abriendo::after{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:50;
+  background:radial-gradient(circle, #fff 20%, rgba(255,244,189,.98) 100%);
+  animation:destello .85s steps(6) both;
+}
+
+@keyframes tambalea{
+  0%,58%,100%{ transform:rotate(0deg); }
+  64%,78%{ transform:rotate(-10deg); }
+  71%,85%{ transform:rotate(10deg); }
+}
+@keyframes sacude-rapido{
+  0%,100%{ transform:rotate(0deg) translateY(0); }
+  25%{ transform:rotate(-14deg) translateY(-6px); }
+  75%{ transform:rotate(14deg) translateY(-6px); }
+}
+@keyframes estalla{ from{ transform:scale(.6); opacity:1; } to{ transform:scale(1.65); opacity:0; } }
+@keyframes destello{ 0%{ opacity:0; } 55%{ opacity:0; } 100%{ opacity:1; } }
+
+.mini-balls{ display:flex; justify-content:center; align-items:center; gap:10px; }
+.mini-balls img{ width:28px; height:28px; animation:flota 1.8s steps(2) infinite; }
+.mini-balls img:nth-child(2){ animation-delay:-.35s; }
+.mini-balls img:nth-child(3){ animation-delay:-.7s; }
+.mini-balls img:nth-child(4){ animation-delay:-1.05s; }
+.mini-balls img:nth-child(5){ animation-delay:-1.4s; }
+@keyframes flota{ 50%{ transform:translateY(-4px); } }
+
+/* ===================== INVITACIÓN ===================== */
+main{
+  max-width:512px;
+  margin:0 auto;
+  padding:22px 12px 104px;
+  display:grid;
+  gap:28px;
+}
+
+.pc-banner{
+  margin:0 8px 6px;
+  padding:4px;
+  background:var(--madera);
+  box-shadow:
+    0 -4px 0 var(--madera-osc),
+    0 4px 0 var(--madera-osc),
+    -4px 0 0 var(--madera-osc),
+    4px 0 0 var(--madera-osc),
+    0 8px 0 rgba(30,48,28,.24);
+}
+.pc-banner img{ width:100%; height:auto; }
+
+/* Equipo Pokémon con sprites animados oficiales sin cortes ni bordes */
+.equipo{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-end;
+  gap:2px;
+  padding:16px 8px 0;
+  margin-bottom:-8px;
+  position:relative;
+  z-index:2;
+}
+.poke-slot{
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:flex-end;
+  background:none;
+  border:0;
+  cursor:pointer;
+  padding:0;
+  min-width:0;
+  flex:1 1 0;
+}
+.poke-slot:focus-visible{ outline:3px solid var(--miel); outline-offset:2px; }
+.poke-slot img.poke-gif{
+  position:relative;
+  z-index:2;
+  width:auto;
+  height:var(--h, 66px);
+  max-width:100%;
+  object-fit:contain;
+  object-position:center bottom;
+  image-rendering:pixelated;
+}
+.poke-slot[data-poke="charizard"]{ --h:94px; flex-grow:1.38; }
+.poke-slot[data-poke="squirtle"]{  --h:58px; flex-grow:.92; }
+.poke-slot[data-poke="pikachu"]{   --h:62px; flex-grow:.98; }
+.poke-slot[data-poke="meowth"]{    --h:82px; flex-grow:.95; } /* GIF tiene margen arriba */
+.poke-slot[data-poke="snorlax"]{   --h:86px; flex-grow:1.25; }
+
+.poke-slot.saltando img.poke-gif{ animation:salto-feliz .42s steps(3) 1; }
+@keyframes salto-feliz{
+  0%{ transform:translateY(0); }
+  45%{ transform:translateY(-18px) scale(1.08); }
+  100%{ transform:translateY(0); }
+}
+
+.poke-sombra{
+  width:72%;
+  max-width:58px;
+  height:12px;
+  margin-top:-7px;
+  opacity:.82;
+}
+
+.poke-globo{
+  position:absolute;
+  bottom:calc(var(--vis-top, 100%) + 4px);
+  left:50%;
+  transform:translateX(-50%);
+  white-space:nowrap;
+  background:var(--papel);
+  color:var(--tinta);
+  font-size:1.1rem;
+  padding:2px 8px;
+  pointer-events:none;
+  box-shadow:0 -2px 0 var(--tinta), 0 2px 0 var(--tinta), -2px 0 0 var(--tinta), 2px 0 0 var(--tinta);
+  opacity:0;
+  transition:opacity .15s;
+  z-index:4;
+}
+.poke-slot[data-poke="meowth"] .poke-globo{ --vis-top:78%; }
+.poke-slot.saltando .poke-globo{ opacity:1; }
+
+.subtitulo-top{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  font-size:1.35rem;
+  color:var(--hoja-osc);
+}
+.subtitulo-top img{ width:22px; height:22px; }
+#papas{ color:var(--hoja-osc); font-size:1.4rem; margin-top:2px; }
+
+.divisor-equipo{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:8px;
+  margin-top:12px;
+  padding-top:10px;
+  border-top:3px dashed var(--hoja);
+}
+.divisor-equipo img{ width:24px; height:24px; }
+.divisor-equipo span{ font-size:1.18rem; color:var(--hoja-osc); }
+
+/* Caja de diálogo */
+.dialogo{ text-align:left; min-height:110px; padding:20px 22px 30px; }
+.dialogo::after{
+  content:"▼";
+  position:absolute;
+  right:18px;
+  bottom:8px;
+  font-size:1.3rem;
+  color:var(--rojo);
+  animation:brinca .85s steps(2) infinite;
+}
+@keyframes brinca{ 50%{ transform:translateY(-5px); } }
+
+/* Cuenta regresiva */
+.cuenta{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:8px;
+  margin:14px 0 8px;
+}
+.cuenta div{
+  background:var(--hoja-cla);
+  padding:8px 2px 6px;
+  font-size:1.2rem;
+  box-shadow:0 0 0 3px var(--hoja), inset 0 -4px 0 rgba(75,127,62,.25);
+}
+.cuenta b{ font-weight:400; display:block; font-size:2.3rem; line-height:1; color:var(--tinta); }
+
+/* Mini calendario */
+.calendario{
+  max-width:296px;
+  margin:16px auto 10px;
+  padding:14px 12px 12px;
+  background:var(--crema-2);
+  box-shadow:0 0 0 3px var(--hoja), inset 0 -4px 0 rgba(75,127,62,.16);
+}
+.calendario-mes{ font-size:1.45rem; color:var(--hoja-osc); margin-bottom:8px; }
+.calendario-grid{ display:grid; grid-template-columns:repeat(7,1fr); gap:3px; font-size:1.18rem; }
+.calendario-grid .dia-nombre{ font-size:1rem; color:var(--hoja-osc); padding-bottom:2px; }
+.calendario-grid .dia{ aspect-ratio:1/1; display:flex; align-items:center; justify-content:center; }
+.calendario-grid .dia.vacio{ visibility:hidden; }
+.calendario-grid .dia.marcado{
+  background:var(--rojo);
+  color:#FFFDF4;
+  box-shadow:0 -2px 0 var(--tinta), 0 2px 0 var(--tinta), -2px 0 0 var(--tinta), 2px 0 0 var(--tinta);
+}
+
+/* Mapa integrado */
+.mapa-frame{
+  width:100%;
+  height:220px;
+  border:0;
+  margin:14px 0 8px;
+  box-shadow:0 0 0 3px var(--hoja), 0 -4px 0 var(--tinta), 0 4px 0 var(--tinta), -4px 0 0 var(--tinta), 4px 0 0 var(--tinta);
+  display:block;
+}
+.hora-nota{ font-size:1.25rem; color:var(--hoja-osc); margin-top:4px; }
+
+/* ===================== FORMULARIO RSVP (sistema XV años) ===================== */
+.aviso-ya{
+  background:var(--hoja-cla);
+  color:var(--tinta);
+  font-size:1.25rem;
+  padding:10px 12px;
+  margin:10px 0 14px;
+  text-align:left;
+  box-shadow:0 0 0 3px var(--hoja);
+}
+.form-rsvp{ text-align:left; margin-top:10px; }
+.campo{ margin-bottom:14px; }
+.campo > label{
+  display:block;
+  font-size:1.3rem;
+  color:var(--hoja-osc);
+  margin-bottom:4px;
+}
+.campo input, .campo select, .campo textarea{
+  width:100%;
+  min-height:46px;
+  padding:8px 12px;
+  font:400 1.45rem "Jersey 10", ui-monospace, monospace;
+  color:var(--tinta);
+  background:var(--crema-2);
+  border:0;
+  box-shadow:0 -3px 0 var(--tinta), 0 3px 0 var(--tinta), -3px 0 0 var(--tinta), 3px 0 0 var(--tinta);
+}
+.campo input:focus, .campo select:focus, .campo textarea:focus{
+  background:#FFF;
+  outline:3px solid var(--hoja);
+  outline-offset:-3px;
+}
+.campo textarea{ min-height:92px; resize:vertical; }
+.campo-doble{ display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+.campo-doble label{ display:block; font-size:1.18rem; color:var(--tinta); margin-bottom:3px; }
+.total-personas{
+  margin-top:8px;
+  font-size:1.3rem;
+  color:var(--hoja-osc);
+  text-align:center;
+  background:var(--hoja-cla);
+  padding:4px 8px;
+}
+.aviso-form{ margin-top:8px; font-size:1.25rem; color:var(--rojo); min-height:1.2em; text-align:center; }
+
+/* Pantalla de confirmación exitosa */
+.confirmacion-ok{ display:none; padding-top:8px; }
+.confirmacion-ok.visible{ display:block; }
+.confirmacion-titulo{ font-size:2rem; color:var(--hoja-osc); margin:6px 0 8px; }
+.qr-caja{
+  display:inline-block;
+  padding:10px;
+  background:#FFF;
+  margin:14px auto;
+  box-shadow:0 -4px 0 var(--tinta), 0 4px 0 var(--tinta), -4px 0 0 var(--tinta), 4px 0 0 var(--tinta);
+}
+.qr-caja img{ width:180px; height:180px; image-rendering:auto; }
+.nota-qr{ font-size:1.2rem; color:var(--hoja-osc); margin-bottom:8px; }
+.wa-directo{ margin-top:16px; padding-top:12px; border-top:3px dashed var(--hoja); }
+
+/* Botón flotante de confirmar */
+.flotante-rsvp{
+  position:fixed;
+  left:50%;
+  bottom:16px;
+  transform:translateX(-50%);
+  z-index:30;
+  white-space:nowrap;
+  animation:latido 2.2s steps(2) infinite;
+}
+.flotante-rsvp.oculto{ display:none !important; }
+@keyframes latido{ 50%{ transform:translateX(-50%) translateY(-4px); } }
+
+/* Pie de página */
+.pie{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:10px;
+  padding:4px 8px 0;
+  font-size:1.2rem;
+  color:var(--papel);
+  text-shadow:2px 2px 0 var(--tinta);
+}
+
+@media (max-width:400px){
+  body{ font-size:1.42rem; }
+  .caja{ padding:20px 14px; }
+  .poke-slot[data-poke="charizard"]{ --h:78px; }
+  .poke-slot[data-poke="squirtle"]{  --h:48px; }
+  .poke-slot[data-poke="pikachu"]{   --h:52px; }
+  .poke-slot[data-poke="meowth"]{    --h:68px; }
+  .poke-slot[data-poke="snorlax"]{   --h:72px; }
+  .divisor-equipo img{ width:21px; height:21px; }
+}
+
+@media (prefers-reduced-motion:reduce){
+  *, *::before, *::after{ animation:none !important; transition:none !important; }
+}
+</style>
+</head>
+<body data-fondo="bosque">
+
+<div id="portada">
+  <div class="portada-banner">
+    <img class="img-banner" src="img/banner_bosque.png" alt="Paisaje de bosque estilo Pokémon">
+  </div>
+  <div class="caja portada-letrero">
+    <p>Una nueva aventura está por comenzar</p>
+    <p class="sub">¡Toca la Pokéball para abrir!</p>
+  </div>
+  <button class="pokeball-wrap" id="btn-ball" aria-label="Abrir Pokéball e invitación">
+    <div class="destellos" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+    <img class="pokeball-img" id="img-ball" src="img/pokeball.png" alt="Pokéball cerrada" width="144" height="144">
+    <img class="pokeball-sombra" src="img/sombra.png" alt="" width="104" height="24">
+  </button>
+  <div class="mini-balls" aria-hidden="true">
+    <img src="img/repeatball.png" alt="" width="28" height="28">
+    <img src="img/diveball.png" alt="" width="28" height="28">
+    <img src="img/nestball.png" alt="" width="28" height="28">
+    <img src="img/timerball.png" alt="" width="28" height="28">
+    <img src="img/luxuryball.png" alt="" width="28" height="28">
+  </div>
+  <button class="boton" id="btn-abrir">
+    <img class="mano" src="img/mano.png" alt="" width="22" height="22">
+    Abrir invitación
+  </button>
+</div>
+
+<main id="invitacion" hidden>
+  <header>
+    <div class="pc-banner">
+      <img class="img-banner" src="img/banner_bosque.png" alt="Escenario de bosque">
+    </div>
+
+    <div class="equipo" aria-label="Equipo Pokémon del baby shower">
+      <button class="poke-slot" data-poke="charizard" type="button" aria-label="Charizard">
+        <span class="poke-globo">Charizard</span>
+        <img class="poke-gif" src="img/charizard.gif" alt="Charizard">
+        <img class="poke-sombra" src="img/sombra.png" alt="" width="56" height="12">
+      </button>
+      <button class="poke-slot" data-poke="squirtle" type="button" aria-label="Squirtle">
+        <span class="poke-globo">Squirtle</span>
+        <img class="poke-gif" src="img/squirtle.gif" alt="Squirtle">
+        <img class="poke-sombra" src="img/sombra.png" alt="" width="44" height="12">
+      </button>
+      <button class="poke-slot" data-poke="pikachu" type="button" aria-label="Pikachu">
+        <span class="poke-globo">¡Pika-pi!</span>
+        <img class="poke-gif" src="img/pikachu.gif" alt="Pikachu">
+        <img class="poke-sombra" src="img/sombra.png" alt="" width="48" height="12">
+      </button>
+      <button class="poke-slot" data-poke="meowth" type="button" aria-label="Meowth">
+        <span class="poke-globo">Meowth</span>
+        <img class="poke-gif" src="img/meowth.gif" alt="Meowth">
+        <img class="poke-sombra" src="img/sombra.png" alt="" width="44" height="12">
+      </button>
+      <button class="poke-slot" data-poke="snorlax" type="button" aria-label="Snorlax">
+        <span class="poke-globo">Zzz...</span>
+        <img class="poke-gif" src="img/snorlax.gif" alt="Snorlax">
+        <img class="poke-sombra" src="img/sombra.png" alt="" width="56" height="12">
+      </button>
+    </div>
+
+    <div class="caja">
+      <p class="subtitulo-top">
+        <img src="img/pokeball.png" alt="" width="22" height="22">
+        Baby shower de
+        <img src="img/pokeball.png" alt="" width="22" height="22">
+      </p>
+      <h1 id="nombre" tabindex="-1"></h1>
+      <p id="papas"></p>
+      <div class="divisor-equipo" title="Nuestro equipo de peluches">
+        <img src="img/repeatball.png" alt="" width="24" height="24">
+        <img src="img/diveball.png" alt="" width="24" height="24">
+        <span>Equipo listo</span>
+        <img src="img/timerball.png" alt="" width="24" height="24">
+        <img src="img/luxuryball.png" alt="" width="24" height="24">
+      </div>
+      <a class="boton boton--rojo cta-en-pagina" href="#seccion-rsvp" id="btn-ir-rsvp">
+        ¡Confirma tu asistencia!
+      </a>
+    </div>
+  </header>
+
+  <section class="caja dialogo"><p id="mensaje"></p></section>
+
+  <section class="caja">
+    <h2><img class="icono-titulo" src="img/timerball.png" alt="" width="30" height="30">¿Cuándo?</h2>
+    <p id="fecha"></p>
+    <p class="hora-nota" id="hora-nota" hidden></p>
+    <div class="cuenta" id="cuenta"></div>
+    <div class="calendario" id="calendario-mes"></div>
+    <div class="fila-botones">
+      <a class="boton" id="calendario" target="_blank" rel="noopener">
+        <img class="mano" src="img/mano.png" alt="" width="22" height="22">
+        Google Calendar
+      </a>
+      <button class="boton boton--verde" id="btn-ics" type="button">Apple / Outlook</button>
+    </div>
+  </section>
+
+  <section class="caja">
+    <h2><img class="icono-titulo" src="img/greatball.png" alt="" width="30" height="30">¿Dónde?</h2>
+    <p id="lugar" style="font-size:1.85rem;"></p>
+    <p id="direccion"></p>
+    <iframe class="mapa-frame" id="mapa-embed" loading="lazy" title="Mapa del evento"></iframe>
+    <div class="fila-botones">
+      <a class="boton" id="mapa" target="_blank" rel="noopener">
+        <img class="mano" src="img/mano.png" alt="" width="22" height="22">
+        Cómo llegar
+      </a>
+      <a class="boton boton--verde" id="waze" target="_blank" rel="noopener">Waze</a>
+    </div>
+  </section>
+
+  <!-- CONFIRMACIÓN Y MENSAJES (misma lógica del proyecto de XV años) -->
+  <section class="caja" id="seccion-rsvp">
+    <h2><img class="icono-titulo" src="img/masterball.png" alt="" width="30" height="30">¿Te unes al equipo?</h2>
+    <p id="limite"></p>
+
+    <div class="aviso-ya" id="aviso-ya-confirmado" hidden></div>
+
+    <form class="form-rsvp" id="form-rsvp">
+      <div class="campo">
+        <label for="in-nombre">Nombre o familia *</label>
+        <input type="text" id="in-nombre" required autocomplete="name" placeholder="Ej. Familia Pérez">
+      </div>
+      <div class="campo">
+        <label for="in-telefono">WhatsApp / teléfono (opcional)</label>
+        <input type="tel" id="in-telefono" inputmode="tel" autocomplete="tel" placeholder="Para mandarte tu pase">
+      </div>
+      <div class="campo">
+        <label>¿Cuántos asistirán? (incluyéndote)</label>
+        <div class="campo-doble">
+          <div>
+            <label for="in-adultos">Adultos</label>
+            <select id="in-adultos"></select>
+          </div>
+          <div>
+            <label for="in-ninos">Niños -12</label>
+            <select id="in-ninos"></select>
+          </div>
+        </div>
+        <p class="total-personas" id="txt-total"></p>
+      </div>
+      <div class="campo">
+        <label for="in-mensaje">Mensaje para Sebastian Amir (opcional)</label>
+        <textarea id="in-mensaje" placeholder="Escribe tus buenos deseos..."></textarea>
+      </div>
+      <div style="text-align:center;">
+        <button type="submit" class="boton boton--rojo" id="btn-confirmar">
+          <img class="mano" src="img/mano.png" alt="" width="22" height="22">
+          Enviar confirmación
+        </button>
+        <p class="aviso-form" id="aviso-rsvp"></p>
+      </div>
+    </form>
+
+    <div class="confirmacion-ok" id="confirmacion-ok">
+      <p class="confirmacion-titulo" id="txt-conf-titulo"></p>
+      <p id="txt-conf-pases" style="font-size:1.75rem;"></p>
+      <div class="qr-caja"><img id="qr-confirmacion" alt="Código QR de tu confirmación"></div>
+      <p class="nota-qr">Guarda tu código QR o abre tu pase para consultar los detalles cuando quieras.</p>
+      <div class="fila-botones">
+        <a class="boton boton--rojo" id="lnk-mi-pase" target="_blank" rel="noopener">Ver mi pase</a>
+        <button type="button" class="boton boton--verde" id="btn-corregir">Corregir respuesta</button>
+      </div>
+    </div>
+
+    <div class="wa-directo" id="bloque-wa" hidden>
+      <p style="font-size:1.25rem; color:var(--hoja-osc);">¿Tienes alguna duda?</p>
+      <a class="boton boton--verde" id="confirmar-wa" target="_blank" rel="noopener">Escribir por WhatsApp</a>
+    </div>
+  </section>
+
+  <footer class="pie">
+    <p>¡Te esperamos en esta gran aventura!</p>
+    <button class="boton-mini" id="btn-fondo" type="button" hidden>Fondo: Bosque</button>
+  </footer>
+</main>
+
+<a class="boton boton--rojo flotante-rsvp oculto" id="btn-flotante" href="#seccion-rsvp">¡Confirma aquí!</a>
+
+<script>
+/* ================================================================
+   CONFIGURACIÓN — ESTE ES EL ÚNICO BLOQUE QUE NECESITAS EDITAR
+   ================================================================ */
+const CONFIG = {
+  nombreBebe: "Sebastian Amir",
+  papas: "",                 // ej. "Con cariño, Ana y Luis"
+  mensaje: "¡Un nuevo entrenador está por llegar! Reúne a tu equipo y acompáñanos a celebrar el baby shower de Sebastian Amir.",
+
+  fondo: "bosque",           // "bosque" o "pasto"
+  mostrarCambioFondo: true,  // false para ocultar el botón de probar bosque/pasto
+
+  // Fecha confirmada: 9 de enero de 2027 (ajusta la hora si es diferente)
+  fechaHoraInicio: "2027-01-09T15:00:00-06:00",
+  horaPorConfirmar: true,    // ponlo en false cuando ya tengas la hora definitiva
+  duracionHoras: 4,
+
+  lugar: "Salón Santa Cruz",
+  direccion: "",             // opcional: agrega calle/colonia si deseas mostrarla en texto
+  mapsQuery: "Salón Santa Cruz, 19.255571, -98.9039583",
+  linkMaps: "https://maps.app.goo.gl/4AHgRZuXenLhhQXRA",
+
+  // Registro de invitados y mensajes (mismo sistema que XV años)
+  pasesMaximos: 10,          // se puede limitar por link: ?pases=4
+  whatsapp: "",              // opcional: con lada de país, solo números: "5215512345678"
+  fechaLimiteConfirmar: "",  // ej. "Confirma antes del 2 de enero"
+  cierreConfirmaciones: "",  // ej. "2027-01-02T23:59:59-06:00" ("" = siempre abierto)
+  textoCierre: "Las confirmaciones han cerrado",
+
+  // URL /exec de Google Apps Script (se pega en ajustes.js)
+  urlConfirmaciones: (window.AJUSTES && AJUSTES.urlAppsScript) || "PEGA_AQUI_LA_URL_DE_TU_APPS_SCRIPT"
+};
+
+const $ = (id) => document.getElementById(id);
+const params = new URLSearchParams(window.location.search);
+
+function aplicarFondo(tipo) {
+  const modo = tipo === "pasto" ? "pasto" : "bosque";
+  document.body.dataset.fondo = modo;
+  document.querySelectorAll(".img-banner").forEach((img) => {
+    img.src = modo === "pasto" ? "img/banner_pasto.png" : "img/banner_bosque.png";
+  });
+  $("btn-fondo").textContent = modo === "pasto" ? "Fondo: Pasto (cambiar)" : "Fondo: Bosque (cambiar)";
+}
+aplicarFondo(CONFIG.fondo);
+
+if (CONFIG.mostrarCambioFondo) {
+  $("btn-fondo").hidden = false;
+  $("btn-fondo").onclick = () => aplicarFondo(document.body.dataset.fondo === "pasto" ? "bosque" : "pasto");
+}
+
+const titulo = "Baby shower de " + CONFIG.nombreBebe;
+document.title = titulo;
+$("nombre").textContent = CONFIG.nombreBebe;
+$("papas").textContent = CONFIG.papas;
+$("mensaje").textContent = CONFIG.mensaje;
+$("lugar").textContent = CONFIG.lugar || "Lugar por confirmar";
+$("direccion").textContent = CONFIG.direccion;
+$("limite").textContent = CONFIG.fechaLimiteConfirmar;
+
+// Mapa y enlaces
+const donde = CONFIG.mapsQuery || [CONFIG.lugar, CONFIG.direccion].filter(Boolean).join(", ");
+$("mapa-embed").src = "https://www.google.com/maps?q=" + encodeURIComponent(donde) + "&z=16&output=embed";
+$("mapa").href = CONFIG.linkMaps || "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(donde);
+$("waze").href = "https://waze.com/ul?q=" + encodeURIComponent(donde) + "&navigate=yes";
+
+// WhatsApp opcional (si hay número configurado)
+if (CONFIG.whatsapp) {
+  $("bloque-wa").hidden = false;
+  $("confirmar-wa").href = `https://wa.me/${CONFIG.whatsapp}?text=` +
+    encodeURIComponent(`¡Hola! Tengo una duda sobre el ${titulo}.`);
+}
+
+// Fecha, cuenta regresiva, calendario del mes y Google Calendar / .ics
+const inicio = new Date(CONFIG.fechaHoraInicio);
+function generarCalendario(iso) {
+  const [anio, mes1, diaObj] = iso.slice(0, 10).split("-").map(Number);
+  const mes = mes1 - 1;
+  const nombreMesRaw = new Date(anio, mes, 1).toLocaleDateString("es-MX", { month: "long", year: "numeric" });
+  const nombreMes = nombreMesRaw[0].toUpperCase() + nombreMesRaw.slice(1);
+  const dias = ["D", "L", "M", "M", "J", "V", "S"];
+  const primer = new Date(anio, mes, 1).getDay();
+  const total = new Date(anio, mes + 1, 0).getDate();
+  let html = dias.map((d) => `<div class="dia-nombre">${d}</div>`).join("");
+  for (let i = 0; i < primer; i++) html += `<div class="dia vacio">0</div>`;
+  for (let d = 1; d <= total; d++) {
+    html += d === diaObj ? `<div class="dia marcado" aria-label="Día del evento">${d}</div>` : `<div class="dia">${d}</div>`;
+  }
+  $("calendario-mes").innerHTML = `<p class="calendario-mes">${nombreMes}</p><div class="calendario-grid">${html}</div>`;
+}
+
+if (isNaN(inicio)) {
+  $("fecha").textContent = "Fecha por confirmar";
+  $("cuenta").hidden = $("calendario").hidden = $("btn-ics").hidden = true;
+} else {
+  const opts = CONFIG.horaPorConfirmar
+    ? { weekday:"long", day:"numeric", month:"long", year:"numeric", timeZone:"America/Mexico_City" }
+    : { weekday:"long", day:"numeric", month:"long", year:"numeric", hour:"numeric", minute:"2-digit", hour12:true, timeZone:"America/Mexico_City" };
+  const f = inicio.toLocaleString("es-MX", opts);
+  $("fecha").textContent = f[0].toUpperCase() + f.slice(1);
+  if (CONFIG.horaPorConfirmar) {
+    $("hora-nota").textContent = "Hora por confirmar";
+    $("hora-nota").hidden = false;
+  }
+  generarCalendario(CONFIG.fechaHoraInicio);
+
+  const g = (d) => d.toISOString().replace(/[-:]|\.\d+/g, "").split(".")[0] + "Z";
+  const fin = new Date(+inicio + CONFIG.duracionHoras * 36e5);
+  $("calendario").href = "https://calendar.google.com/calendar/render?" + new URLSearchParams(
+    { action:"TEMPLATE", text:titulo, dates:g(inicio) + "/" + g(fin), location:CONFIG.lugar + (CONFIG.direccion ? ", " + CONFIG.direccion : "") });
+
+  $("btn-ics").onclick = () => {
+    const ics = [
+      "BEGIN:VCALENDAR", "VERSION:2.0", "BEGIN:VEVENT",
+      `DTSTART:${g(inicio)}`, `DTEND:${g(fin)}`,
+      `SUMMARY:${titulo}`,
+      `LOCATION:${CONFIG.lugar}${CONFIG.direccion ? ", " + CONFIG.direccion : ""}`,
+      `DESCRIPTION:${CONFIG.mensaje}`,
+      "END:VEVENT", "END:VCALENDAR"
+    ].join("\r\n");
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([ics], { type: "text/calendar" }));
+    a.download = "baby-shower-sebastian-amir.ics";
+    a.click();
+  };
+
+  const contar = () => {
+    const s = Math.floor((inicio - Date.now()) / 1000);
+    $("cuenta").hidden = s <= 0;
+    if (s <= 0) return;
+    $("cuenta").innerHTML = [[s / 86400, "días"], [s / 3600 % 24, "horas"], [s / 60 % 60, "min"], [s % 60, "seg"]]
+      .map(([n, t]) => `<div><b>${Math.floor(n)}</b>${t}</div>`).join("");
+  };
+  contar();
+  setInterval(contar, 1000);
+}
+
+/* ================================================================
+   SISTEMA RSVP (ID único de 8 caracteres, upsert en Google Sheets)
+   ================================================================ */
+const CLAVE_INVITADO = "baby-sebastian-invitado";
+let idEnMemoria = null;
+function leerGuardado() {
+  try { return JSON.parse(localStorage.getItem(CLAVE_INVITADO) || "null"); } catch (e) { return null; }
+}
+function idInvitado() {
+  const g = leerGuardado();
+  if (g && g.id) return g.id;
+  if (!idEnMemoria) {
+    const letras = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
+    idEnMemoria = Array.from({ length: 8 }, () => letras[Math.floor(Math.random() * letras.length)]).join("");
+  }
+  return idEnMemoria;
+}
+function recordarConfirmacion(d) {
+  try {
+    localStorage.setItem(CLAVE_INVITADO, JSON.stringify({
+      id: d.id, nombre: d.nombre, telefono: d.telefono,
+      adultos: d.adultos, ninos: d.ninos, mensaje: d.mensaje
+    }));
+  } catch (e) {}
+}
+function linkMiPase() {
+  return new URL("mi-confirmacion.html?id=" + encodeURIComponent(idInvitado()), location.href).href;
+}
+function textoPersonas(d) {
+  const p = [`${d.adultos} ${d.adultos === 1 ? "adulto" : "adultos"}`];
+  if (d.ninos) p.push(`${d.ninos} ${d.ninos === 1 ? "niño" : "niños"}`);
+  return p.join(" y ");
+}
+function mostrarConfirmacion(d) {
+  $("form-rsvp").hidden = true;
+  $("confirmacion-ok").classList.add("visible");
+  $("txt-conf-titulo").textContent = `¡Equipo confirmado, ${d.nombre}!`;
+  $("txt-conf-pases").textContent = textoPersonas(d);
+  const url = linkMiPase();
+  $("lnk-mi-pase").href = url;
+  $("qr-confirmacion").src = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&color=263B27&bgcolor=FFFFFF&data=${encodeURIComponent(url)}`;
+}
+
+function confirmacionesCerradas() {
+  return !!CONFIG.cierreConfirmaciones && Date.now() > new Date(CONFIG.cierreConfirmaciones).getTime();
+}
+
+function iniciarRSVP() {
+  if (confirmacionesCerradas()) {
+    $("form-rsvp").hidden = true;
+    $("btn-ir-rsvp").hidden = true;
+    $("btn-flotante").hidden = true;
+    $("limite").textContent = CONFIG.textoCierre;
+    const previo = leerGuardado();
+    $("aviso-ya-confirmado").hidden = false;
+    $("aviso-ya-confirmado").textContent = (previo && previo.id)
+      ? `Ya confirmaste como ${previo.nombre}. ¡Te esperamos!`
+      : "Si necesitas confirmar o cambiar algún dato, comunícate con la familia.";
+    return;
+  }
+
+  const maxPases = parseInt(params.get("pases"), 10) || CONFIG.pasesMaximos;
+  const selA = $("in-adultos"), selN = $("in-ninos");
+  const llenar = (sel, desde, hasta, val) => {
+    sel.innerHTML = "";
+    for (let i = desde; i <= hasta; i++) sel.add(new Option(String(i), i, false, i === val));
+  };
+  const actualizarTotal = () => {
+    const a = parseInt(selA.value, 10) || 1;
+    const n = parseInt(selN.value, 10) || 0;
+    llenar(selA, 1, Math.max(1, maxPases - n), a);
+    llenar(selN, 0, Math.max(0, maxPases - a), n);
+    const total = a + n;
+    $("txt-total").textContent = `Total: ${total} ${total === 1 ? "persona" : "personas"}`;
+  };
+  llenar(selA, 1, maxPases, 1);
+  llenar(selN, 0, Math.max(0, maxPases - 1), 0);
+  selA.addEventListener("change", actualizarTotal);
+  selN.addEventListener("change", actualizarTotal);
+  actualizarTotal();
+
+  // Prellenar ?invitado=Nombre desde la URL
+  const invURL = params.get("invitado");
+  if (invURL) $("in-nombre").value = invURL;
+
+  // Si ya confirmó en este celular, prellenar para actualizar la misma fila
+  const previo = leerGuardado();
+  if (previo && previo.id) {
+    $("in-nombre").value = previo.nombre || "";
+    $("in-telefono").value = previo.telefono || "";
+    $("in-mensaje").value = previo.mensaje || "";
+    selA.value = String(Math.min(previo.adultos || 1, maxPases));
+    selA.dispatchEvent(new Event("change"));
+    selN.value = String(previo.ninos || 0);
+    selN.dispatchEvent(new Event("change"));
+    $("aviso-ya-confirmado").hidden = false;
+    $("aviso-ya-confirmado").textContent = `Ya confirmaste como ${previo.nombre}. Si algo cambió, corrige tus datos y vuelve a enviar.`;
+    $("btn-confirmar").lastChild.textContent = " Actualizar confirmación";
+  }
+
+  $("btn-corregir").onclick = () => {
+    $("confirmacion-ok").classList.remove("visible");
+    $("form-rsvp").hidden = false;
+    $("btn-confirmar").disabled = false;
+    $("btn-confirmar").lastChild.textContent = " Actualizar confirmación";
+    $("aviso-rsvp").textContent = "";
+  };
+
+  $("form-rsvp").addEventListener("submit", async (ev) => {
+    ev.preventDefault();
+    const nombre = $("in-nombre").value.trim();
+    if (!nombre) return;
+    const adultos = parseInt(selA.value, 10) || 1;
+    const ninos = parseInt(selN.value, 10) || 0;
+    const datos = {
+      accion: "confirmar",
+      id: idInvitado(),
+      nombre,
+      telefono: $("in-telefono").value.trim(),
+      adultos,
+      ninos,
+      pases: adultos + ninos,
+      mensaje: $("in-mensaje").value.trim(),
+      fecha: new Date().toISOString()
+    };
+    $("btn-confirmar").disabled = true;
+    $("aviso-rsvp").textContent = "Enviando...";
+    try {
+      if (CONFIG.urlConfirmaciones && !CONFIG.urlConfirmaciones.startsWith("PEGA_AQUI")) {
+        await fetch(CONFIG.urlConfirmaciones, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain" },
+          body: JSON.stringify(datos)
+        });
+      } else {
+        console.warn("Falta pegar la URL /exec en ajustes.js (ver CONFIGURACION.md).");
+      }
+      recordarConfirmacion(datos);
+      mostrarConfirmacion(datos);
+      $("aviso-rsvp").textContent = "";
+    } catch (err) {
+      $("aviso-rsvp").textContent = "Hubo un problema al enviar. Intenta de nuevo.";
+      $("btn-confirmar").disabled = false;
+    }
+  });
+}
+
+/* Botón flotante: se oculta cuando se ve el formulario o el botón superior */
+let refrescarFlotante = () => {};
+function iniciarFlotante() {
+  const btn = $("btn-flotante");
+  if (!("IntersectionObserver" in window)) return;
+  const visibles = new Set();
+  refrescarFlotante = () => {
+    const oculto = $("invitacion").hidden || visibles.size > 0 || confirmacionesCerradas();
+    btn.classList.toggle("oculto", oculto);
+  };
+  const obs = new IntersectionObserver((entradas) => {
+    entradas.forEach((e) => e.isIntersecting ? visibles.add(e.target) : visibles.delete(e.target));
+    refrescarFlotante();
+  }, { threshold: .12 });
+  obs.observe($("seccion-rsvp"));
+  obs.observe($("btn-ir-rsvp"));
+}
+
+/* Abrir la invitación con animación de Pokéball */
+let abriendo = false;
+function abrirInvitacion() {
+  if (abriendo) return;
+  abriendo = true;
+  $("btn-abrir").disabled = true;
+  $("btn-ball").disabled = true;
+  $("portada").classList.add("abriendo");
+  setTimeout(() => { $("img-ball").src = "img/pokeball_abierta.png"; }, 340);
+  setTimeout(() => {
+    $("portada").hidden = true;
+    $("invitacion").hidden = false;
+    scrollTo(0, 0);
+    $("nombre").focus({ preventScroll: true });
+    refrescarFlotante();
+  }, 880);
+}
+$("btn-abrir").onclick = abrirInvitacion;
+$("btn-ball").onclick = abrirInvitacion;
+
+/* Tocar cualquier Pokémon para hacerlo brincar */
+document.querySelectorAll(".poke-slot").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    btn.classList.remove("saltando");
+    void btn.offsetWidth;
+    btn.classList.add("saltando");
+    clearTimeout(btn._t);
+    btn._t = setTimeout(() => btn.classList.remove("saltando"), 1100);
+  });
+});
+
+iniciarRSVP();
+iniciarFlotante();
+</script>
+</body>
+</html>
