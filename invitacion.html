@@ -779,8 +779,8 @@ const CONFIG = {
   // Registro de invitados y mensajes (mismo sistema que XV años)
   pasesMaximos: 10,          // se puede limitar por link: ?pases=4
   whatsapp: "",              // opcional: con lada de país, solo números: "5215512345678"
-  fechaLimiteConfirmar: "",  // ej. "Confirma antes del 2 de enero"
-  cierreConfirmaciones: "",  // ej. "2027-01-02T23:59:59-06:00" ("" = siempre abierto)
+  fechaLimiteConfirmar: "Confirma a más tardar el sábado 2 de enero",
+  cierreConfirmaciones: "2027-01-03T00:00:00-06:00", // "" = siempre abierto. Cambiar también en google-apps-script.gs
   textoCierre: "Las confirmaciones han cerrado",
 
   // URL /exec de Google Apps Script (se pega en ajustes.js)
@@ -935,7 +935,7 @@ function mostrarConfirmacion(d) {
 }
 
 function confirmacionesCerradas() {
-  return !!CONFIG.cierreConfirmaciones && Date.now() > new Date(CONFIG.cierreConfirmaciones).getTime();
+  return !!CONFIG.cierreConfirmaciones && Date.now() >= new Date(CONFIG.cierreConfirmaciones).getTime();
 }
 
 function iniciarRSVP() {
@@ -949,6 +949,10 @@ function iniciarRSVP() {
     $("aviso-ya-confirmado").textContent = (previo && previo.id)
       ? `Ya confirmaste como ${previo.nombre}. ¡Te esperamos!`
       : "Si necesitas confirmar o cambiar algún dato, comunícate con la familia.";
+    if (previo && previo.id) {   // conserva a la mano su pase y su QR
+      mostrarConfirmacion(previo);
+      $("btn-corregir").hidden = true;
+    }
     return;
   }
 
@@ -1001,6 +1005,10 @@ function iniciarRSVP() {
 
   $("form-rsvp").addEventListener("submit", async (ev) => {
     ev.preventDefault();
+    if (confirmacionesCerradas()) {   // la página quedó abierta desde antes del cierre
+      $("aviso-rsvp").textContent = CONFIG.textoCierre + ". Comunícate con la familia.";
+      return;
+    }
     const nombre = $("in-nombre").value.trim();
     if (!nombre) return;
     const adultos = parseInt(selA.value, 10) || 1;

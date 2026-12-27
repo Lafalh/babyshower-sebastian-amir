@@ -4,6 +4,8 @@ Tema Pokémon en pixel art (letra Jersey 10). Mismo sistema de confirmación que
 (`../invitacion XV años/Ema`): lista única ligada por ID, backend de Apps Script en Google Sheets.
 
 - **Fecha:** sábado 9 de enero de 2027, 2:30 p. m. (en `CONFIG` de `invitacion.html` y escrita a mano en `mi-confirmacion.html`).
+- **Confirmar a más tardar:** sábado 2 de enero de 2027; cierra el 3 a las 00:00 (hora de México). `CONFIG.cierreConfirmaciones` y
+  `fechaLimiteConfirmar` en `invitacion.html`, y `CIERRE_CONFIRMACIONES` en el Apps Script (hay que publicar versión nueva en Google).
 - **Lugar:** Salón Santa Cruz (https://maps.app.goo.gl/4AHgRZuXenLhhQXRA)
 
 ## Publicación (GitHub Pages)

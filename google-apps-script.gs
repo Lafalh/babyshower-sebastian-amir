@@ -31,7 +31,7 @@ const ENCABEZADOS = ["ID", "Fecha", "Nombre", "Teléfono", "Adultos", "Niños", 
 const COL = { id: 0, fecha: 1, nombre: 2, telefono: 3, adultos: 4, ninos: 5, total: 6, mensaje: 7, estado: 8, actualizado: 9 };
 
 /** Después de esta fecha (hora de México) ya no se aceptan confirmaciones. "" = nunca cierra. */
-const CIERRE_CONFIRMACIONES = "";
+const CIERRE_CONFIRMACIONES = "2027-01-03T00:00:00-06:00";
 
 /* ============================================================
    ESCRITURA (POST)
@@ -112,7 +112,7 @@ function leerInvitados() {
 }
 
 function confirmar(datos) {
-  if (CIERRE_CONFIRMACIONES && new Date() > new Date(CIERRE_CONFIRMACIONES))
+  if (CIERRE_CONFIRMACIONES && new Date() >= new Date(CIERRE_CONFIRMACIONES))
     return { ok: false, error: "Las confirmaciones ya cerraron. Comunícate con la familia." };
 
   const id = String(datos.id || "").trim();
