@@ -68,6 +68,13 @@ body[data-fondo="pasto"]{
   background-size:192px 208px;
 }
 
+/* El iframe no recibe toques: si se moviera el mapa, el marcador quedaría en otro lugar */
+.mapa-caja{ position:relative; margin:14px 0 8px; }
+.mapa-caja iframe{ display:block; margin:0; pointer-events:none; }
+.mapa-toque{ position:absolute; inset:0; }
+.mapa-pin{ position:absolute; left:50%; top:50%; transform:translate(-50%,-100%); width:40px; }
+.mapa-pin img{ display:block; width:40px; height:40px; image-rendering:pixelated; filter:drop-shadow(0 0 2px #FFF) drop-shadow(0 0 2px #FFF); }
+.mapa-pin::after{ content:""; display:block; margin:-2px auto 0; width:0; border:8px solid transparent; border-top:12px solid var(--rojo); border-bottom:0; }
 [hidden]{ display:none !important; }
 img{ image-rendering:pixelated; display:block; user-select:none; -webkit-user-drag:none; }
 h1{ font-size:clamp(2.9rem, 13.5vw, 4.4rem); line-height:.92; font-weight:400; overflow-wrap:anywhere; margin:6px 0 6px; color:var(--tinta); text-shadow:3px 3px 0 var(--hoja-cla); }
@@ -653,7 +660,10 @@ main{
     <h2><img class="icono-titulo" src="img/greatball.png" alt="" width="30" height="30">¿Dónde?</h2>
     <p id="lugar" style="font-size:1.85rem;"></p>
     <p id="direccion"></p>
-    <iframe class="mapa-frame" id="mapa-embed" loading="lazy" title="Mapa del evento"></iframe>
+    <div class="mapa-caja">
+      <iframe class="mapa-frame" id="mapa-embed" tabindex="-1" loading="lazy" title="Mapa del evento"></iframe>
+      <a class="mapa-toque" id="mapa-toque" target="_blank" rel="noopener" aria-label="Abrir la ubicación en Google Maps"><span class="mapa-pin"><img src="img/pokeball.png" alt=""></span></a>
+    </div>
     <div class="fila-botones">
       <a class="boton" id="mapa" target="_blank" rel="noopener">
         <img class="mano" src="img/mano.png" alt="" width="22" height="22">
@@ -750,7 +760,7 @@ const CONFIG = {
 
   lugar: "Salón Santa Cruz",
   direccion: "",             // opcional: agrega calle/colonia si deseas mostrarla en texto
-  mapsQuery: "Salón Santa Cruz, 19.255571, -98.9039583",
+  coordenadas: "19.255571,-98.9039583", // centro del mapa, marcador y Waze
   linkMaps: "https://maps.app.goo.gl/4AHgRZuXenLhhQXRA",
 
   // Registro de invitados y mensajes (mismo sistema que XV años)
@@ -792,10 +802,10 @@ $("direccion").textContent = CONFIG.direccion;
 $("limite").textContent = CONFIG.fechaLimiteConfirmar;
 
 // Mapa y enlaces
-const donde = CONFIG.mapsQuery || [CONFIG.lugar, CONFIG.direccion].filter(Boolean).join(", ");
-$("mapa-embed").src = "https://www.google.com/maps?q=" + encodeURIComponent(donde) + "&z=16&output=embed";
-$("mapa").href = CONFIG.linkMaps || "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(donde);
-$("waze").href = "https://waze.com/ul?q=" + encodeURIComponent(donde) + "&navigate=yes";
+const donde = CONFIG.coordenadas;
+$("mapa-embed").src = "https://www.google.com/maps?q=" + encodeURIComponent(donde) + "&z=17&output=embed";
+$("mapa").href = $("mapa-toque").href = CONFIG.linkMaps || "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(donde);
+$("waze").href = "https://waze.com/ul?ll=" + encodeURIComponent(donde) + "&navigate=yes";
 
 // WhatsApp opcional (si hay número configurado)
 if (CONFIG.whatsapp) {
