@@ -245,6 +245,7 @@ h2 .icono-titulo{
 .destellos span:nth-child(3){ top:45%; left:0; }
 .destellos span:nth-child(4){ top:42%; right:2%; }
 
+#portada.sacudiendo .pokeball-img{ animation:tirones .45s steps(1) 2; }
 #portada.abriendo .pokeball-img{ animation:sacude-rapido .32s steps(2) 2; }
 #portada.abriendo .destellos{ opacity:1; animation:estalla .7s steps(4) forwards; }
 #portada.abriendo::after{
@@ -260,6 +261,11 @@ h2 .icono-titulo{
   0%,58%,100%{ transform:rotate(0deg); }
   64%,78%{ transform:rotate(-10deg); }
   71%,85%{ transform:rotate(10deg); }
+}
+@keyframes tirones{
+  0%,70%,100%{ transform:rotate(0deg); }
+  10%{ transform:rotate(-16deg) translateX(-5px); }
+  40%{ transform:rotate(16deg) translateX(5px); }
 }
 @keyframes sacude-rapido{
   0%,100%{ transform:rotate(0deg) translateY(0); }
@@ -1069,12 +1075,10 @@ function iniciarFlotante() {
 const musicaBytes = CONFIG.musica
   ? fetch(CONFIG.musica).then((r) => r.ok ? r.arrayBuffer() : null).catch(() => null)
   : null;
-let audioCtx = null;
+const AC = window.AudioContext || window.webkitAudioContext;
+const audioCtx = AC ? new AC() : null;   // suele nacer en silencio: el navegador lo activa con el primer toque
 async function iniciarMusica() {
-  const AC = window.AudioContext || window.webkitAudioContext;
-  if (!musicaBytes || !AC) return;
-  audioCtx = new AC();        // debe crearse dentro del toque: el navegador bloquea el sonido antes
-  audioCtx.resume();
+  if (!musicaBytes || !audioCtx) return;
   const bytes = await musicaBytes;
   if (!bytes) return;
   const fuente = audioCtx.createBufferSource(), volumen = audioCtx.createGain();
@@ -1094,15 +1098,44 @@ async function iniciarMusica() {
   aplicar();
 }
 
-/* Abrir la invitación con animación de Pokéball */
+/* Sonido de la Pokéball al sacudirse: dos golpecitos, "toc-toc" */
+function sonarSacudida() {
+  if (!audioCtx || audioCtx.state !== "running" || document.hidden) return;
+  [[0, 620], [.15, 470]].forEach(([retraso, hz]) => {
+    const t = audioCtx.currentTime + retraso, osc = audioCtx.createOscillator(), vol = audioCtx.createGain();
+    osc.type = "square";
+    osc.frequency.setValueAtTime(hz, t);
+    osc.frequency.exponentialRampToValueAtTime(hz / 3, t + .08);
+    vol.gain.setValueAtTime(.16, t);
+    vol.gain.exponentialRampToValueAtTime(.001, t + .1);
+    osc.connect(vol).connect(audioCtx.destination);
+    osc.start(t);
+    osc.stop(t + .11);
+  });
+}
+/* En la portada suena con cada tambaleo, que empieza al 64% de la animación "tambalea" (2.2 s) */
+["animationstart", "animationiteration"].forEach((ev) => $("img-ball").addEventListener(ev, (e) => {
+  if (e.animationName === "tambalea") setTimeout(() => { if (!abriendo) sonarSacudida(); }, 1400);
+}));
+/* Tocar cualquier parte de la portada activa el sonido */
+$("portada").addEventListener("click", () => {
+  if (audioCtx && audioCtx.state !== "running") audioCtx.resume().then(() => { if (!abriendo) sonarSacudida(); });
+});
+
+/* Abrir la invitación: la Pokéball se sacude dos veces y se abre */
 let abriendo = false;
 function abrirInvitacion() {
   if (abriendo) return;
   abriendo = true;
-  iniciarMusica();
+  if (audioCtx) audioCtx.resume().then(() => { sonarSacudida(); setTimeout(sonarSacudida, 450); });
   $("btn-abrir").disabled = true;
   $("btn-ball").disabled = true;
-  $("portada").classList.add("abriendo");
+  $("portada").classList.add("sacudiendo");
+  setTimeout(soltarPokeball, 950);
+}
+function soltarPokeball() {
+  iniciarMusica();
+  $("portada").classList.replace("sacudiendo", "abriendo");
   setTimeout(() => { $("img-ball").src = "img/pokeball_abierta.png"; }, 340);
   setTimeout(() => {
     $("portada").hidden = true;
