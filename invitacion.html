@@ -837,7 +837,7 @@ if (isNaN(inicio)) {
   }
   generarCalendario(CONFIG.fechaHoraInicio);
 
-  const g = (d) => d.toISOString().replace(/[-:]|\.\d+/g, "").split(".")[0] + "Z";
+  const g = (d) => d.toISOString().replace(/[-:]|\.\d+/g, "");
   const fin = new Date(+inicio + CONFIG.duracionHoras * 36e5);
   $("calendario").href = "https://calendar.google.com/calendar/render?" + new URLSearchParams(
     { action:"TEMPLATE", text:titulo, dates:g(inicio) + "/" + g(fin), location:CONFIG.lugar + (CONFIG.direccion ? ", " + CONFIG.direccion : "") });
