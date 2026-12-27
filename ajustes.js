@@ -8,5 +8,5 @@
    Ver CONFIGURACION.md.
    ================================================================ */
 window.AJUSTES = {
-  urlAppsScript: "PEGA_AQUI_LA_URL_DE_TU_APPS_SCRIPT"
+  urlAppsScript: "https://script.google.com/macros/s/AKfycbzu6hbgw4Su76qInM21EtzxElEpv7gVM-7QjTchqJ2PSnci6Sc4U559qUSgpazvRpIb6Q/exec"
 };
