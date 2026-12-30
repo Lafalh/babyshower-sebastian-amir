@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jersey+10&display=swap" rel="stylesheet">
-<script src="ajustes.js"></script>
+<script src="ajustes.js?v=2"></script>
 <style>
 :root{
   --tinta:#263B27; --papel:#FFFDF4; --crema-2:#F4F2E4;
@@ -63,6 +63,12 @@ h2{ font-size:1.85rem; font-weight:400; color:var(--hoja-osc); margin-bottom:8px
 .mapa-pin{ position:absolute; left:50%; top:50%; transform:translate(-50%,-100%); width:40px; }
 .mapa-pin img{ display:block; width:40px; height:40px; image-rendering:pixelated; filter:drop-shadow(0 0 2px #FFF) drop-shadow(0 0 2px #FFF); }
 .mapa-pin::after{ content:""; display:block; margin:-2px auto 0; width:0; border:8px solid transparent; border-top:12px solid var(--rojo); border-bottom:0; }
+/* Versión ligera (ver ajustes.js) */
+.ligera *, .ligera *::before, .ligera *::after{ filter:none !important; }
+.ligera .mapa-caja{ height:150px; background:#B0C858 url(img/fondo_pasto.png); background-size:192px 208px; box-shadow:0 0 0 3px var(--hoja), 0 -4px 0 var(--tinta), 0 4px 0 var(--tinta), -4px 0 0 var(--tinta), 4px 0 0 var(--tinta); }
+.ligera .mapa-caja iframe{ display:none; }
+.ligera .mapa-toque{ color:var(--tinta); text-decoration:none; }
+.ligera .mapa-toque::after{ content:"Toca para ver el mapa"; position:absolute; left:50%; top:62%; transform:translateX(-50%); white-space:nowrap; padding:2px 10px; background:var(--papel); }
 [hidden]{ display:none !important; }
 </style>
 </head>
@@ -70,8 +76,8 @@ h2{ font-size:1.85rem; font-weight:400; color:var(--hoja-osc); margin-bottom:8px
 <div class="envoltura">
   <div>
     <div class="poke-duo">
-      <img src="img/pikachu.gif" alt="Pikachu">
-      <img src="img/squirtle.gif" alt="Squirtle">
+      <img data-poke="pikachu" alt="Pikachu">
+      <img data-poke="squirtle" alt="Squirtle">
     </div>
     <div class="caja">
       <img class="icono-ball" src="img/pokeball.png" alt="">
@@ -101,7 +107,7 @@ h2{ font-size:1.85rem; font-weight:400; color:var(--hoja-osc); margin-bottom:8px
       <p>Sábado, 9 de enero de 2027<br>2:30 p. m.</p>
       <p style="font-size:1.75rem; margin-top:6px;">Salón Santa Cruz</p>
       <div class="mapa-caja">
-      <iframe class="mapa" src="https://www.google.com/maps?q=19.255571,-98.9039583&z=17&output=embed" tabindex="-1" loading="lazy" title="Mapa de Salón Santa Cruz"></iframe>
+      <iframe class="mapa" data-src="https://www.google.com/maps?q=19.255571,-98.9039583&z=17&output=embed" tabindex="-1" loading="lazy" title="Mapa de Salón Santa Cruz"></iframe>
       <a class="mapa-toque" href="https://maps.app.goo.gl/4AHgRZuXenLhhQXRA" target="_blank" rel="noopener" aria-label="Abrir la ubicación en Google Maps"><span class="mapa-pin"><img src="img/pokeball.png" alt=""></span></a>
     </div>
       <div>
@@ -111,7 +117,7 @@ h2{ font-size:1.85rem; font-weight:400; color:var(--hoja-osc); margin-bottom:8px
     </section>
 
     <div style="text-align:center;">
-      <a class="boton boton--verde" href="invitacion.html">Volver a la invitación</a>
+      <a class="boton boton--verde" id="volver" href="invitacion.html">Volver a la invitación</a>
     </div>
   </div>
 </div>
@@ -120,6 +126,9 @@ h2{ font-size:1.85rem; font-weight:400; color:var(--hoja-osc); margin-bottom:8px
 const URL_API = (window.AJUSTES && AJUSTES.urlAppsScript) || "";
 const $ = (id) => document.getElementById(id);
 const params = new URLSearchParams(location.search);
+document.querySelectorAll("img[data-poke]").forEach((i) => { i.src = `img/${i.dataset.poke}${LIGERA ? "_fijo.png" : ".gif"}`; });
+if (LIGERA) $("volver").href += "?ligera";
+else document.querySelector(".mapa").src = document.querySelector(".mapa").dataset.src;
 const idParam = params.get("id");
 const nombreParam = params.get("invitado") || params.get("nombre");
 

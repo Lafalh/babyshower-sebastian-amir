@@ -12,6 +12,7 @@ Tema Pokémon en pixel art (letra Jersey 10). Mismo sistema de confirmación que
 
 - Repo: https://github.com/Lafalh/babyshower-sebastian-amir (público, rama `main`, raíz `/`, con `.nojekyll`).
 - **Link para invitados:** https://lafalh.github.io/babyshower-sebastian-amir/invitacion.html
+- **Versión ligera (teléfonos lentos):** mismo link con `?ligera` al final. Se activa sola con ≤2 GB de RAM o ahorro de datos; `?ligera=0` fuerza la normal. Se decide en `ajustes.js` (`window.LIGERA`); no es otro archivo, los datos se cambian una sola vez.
 - Panel de organizadores: https://lafalh.github.io/babyshower-sebastian-amir/ (`index.html`, sin clave — no compartir).
 - Cada `git push` a `main` republica el sitio solo (tarda ~1 min).
 - Si cambia el nombre del repo, actualizar las etiquetas `og:url` y `og:image` de `invitacion.html` e `index.html`.

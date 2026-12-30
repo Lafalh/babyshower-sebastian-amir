@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jersey+10&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="img/pokeball_abierta.png">
-<script src="ajustes.js"></script>
+<script src="ajustes.js?v=2"></script>
 <style>
 /* Sprites animados oficiales (transparente sin pérdida) + fondos Pokémon Emerald Box System (Previous/TSR) + Pokéballs (witw). */
 :root{
@@ -75,6 +75,13 @@ body[data-fondo="pasto"]{
 .mapa-pin{ position:absolute; left:50%; top:50%; transform:translate(-50%,-100%); width:40px; }
 .mapa-pin img{ display:block; width:40px; height:40px; image-rendering:pixelated; filter:drop-shadow(0 0 2px #FFF) drop-shadow(0 0 2px #FFF); }
 .mapa-pin::after{ content:""; display:block; margin:-2px auto 0; width:0; border:8px solid transparent; border-top:12px solid var(--rojo); border-bottom:0; }
+/* Versión ligera (ver ajustes.js) */
+.ligera *, .ligera *::before, .ligera *::after{ filter:none !important; }
+.ligera .mapa-caja{ height:150px; background:#B0C858 url(img/fondo_pasto.png); background-size:192px 208px; box-shadow:0 0 0 3px var(--hoja), 0 -4px 0 var(--tinta), 0 4px 0 var(--tinta), -4px 0 0 var(--tinta), 4px 0 0 var(--tinta); }
+.ligera .mapa-caja iframe{ display:none; }
+.ligera .mapa-toque{ color:var(--tinta); text-decoration:none; }
+.ligera .mapa-toque::after{ content:"Toca para ver el mapa"; position:absolute; left:50%; top:62%; transform:translateX(-50%); white-space:nowrap; padding:2px 10px; background:var(--papel); }
+.ligera .mini-balls img, .ligera .boton .mano, .ligera .dialogo::after{ animation:none; }
 [hidden]{ display:none !important; }
 img{ image-rendering:pixelated; display:block; user-select:none; -webkit-user-drag:none; }
 h1{ font-size:clamp(2.9rem, 13.5vw, 4.4rem); line-height:.92; font-weight:400; overflow-wrap:anywhere; margin:6px 0 6px; color:var(--tinta); text-shadow:3px 3px 0 var(--hoja-cla); }
@@ -605,27 +612,27 @@ main{
     <div class="equipo" aria-label="Equipo Pokémon del baby shower">
       <button class="poke-slot" data-poke="charizard" type="button" aria-label="Charizard">
         <span class="poke-globo">Charizard</span>
-        <img class="poke-gif" src="img/charizard.gif" alt="Charizard">
+        <img class="poke-gif" data-poke="charizard" alt="Charizard">
         <img class="poke-sombra" src="img/sombra.png" alt="" width="56" height="12">
       </button>
       <button class="poke-slot" data-poke="squirtle" type="button" aria-label="Squirtle">
         <span class="poke-globo">Squirtle</span>
-        <img class="poke-gif" src="img/squirtle.gif" alt="Squirtle">
+        <img class="poke-gif" data-poke="squirtle" alt="Squirtle">
         <img class="poke-sombra" src="img/sombra.png" alt="" width="44" height="12">
       </button>
       <button class="poke-slot" data-poke="pikachu" type="button" aria-label="Pikachu">
         <span class="poke-globo">¡Pika-pi!</span>
-        <img class="poke-gif" src="img/pikachu.gif" alt="Pikachu">
+        <img class="poke-gif" data-poke="pikachu" alt="Pikachu">
         <img class="poke-sombra" src="img/sombra.png" alt="" width="48" height="12">
       </button>
       <button class="poke-slot" data-poke="meowth" type="button" aria-label="Meowth">
         <span class="poke-globo">Meowth</span>
-        <img class="poke-gif" src="img/meowth.gif" alt="Meowth">
+        <img class="poke-gif" data-poke="meowth" alt="Meowth">
         <img class="poke-sombra" src="img/sombra.png" alt="" width="44" height="12">
       </button>
       <button class="poke-slot" data-poke="snorlax" type="button" aria-label="Snorlax">
         <span class="poke-globo">Zzz...</span>
-        <img class="poke-gif" src="img/snorlax.gif" alt="Snorlax">
+        <img class="poke-gif" data-poke="snorlax" alt="Snorlax">
         <img class="poke-sombra" src="img/sombra.png" alt="" width="56" height="12">
       </button>
     </div>
@@ -813,6 +820,8 @@ if (CONFIG.mostrarCambioFondo) {
 
 const titulo = "Baby shower de " + CONFIG.nombreBebe;
 document.title = titulo;
+// Sprites: animados, o su primer cuadro en la versión ligera
+document.querySelectorAll("img[data-poke]").forEach((i) => { i.src = `img/${i.dataset.poke}${LIGERA ? "_fijo.png" : ".gif"}`; });
 $("nombre").textContent = CONFIG.nombreBebe;
 $("papas").textContent = CONFIG.papas;
 $("mensaje").textContent = CONFIG.mensaje;
@@ -822,7 +831,7 @@ $("limite").textContent = CONFIG.fechaLimiteConfirmar;
 
 // Mapa y enlaces
 const donde = CONFIG.coordenadas;
-$("mapa-embed").src = "https://www.google.com/maps?q=" + encodeURIComponent(donde) + "&z=17&output=embed";
+if (!LIGERA) $("mapa-embed").src = "https://www.google.com/maps?q=" + encodeURIComponent(donde) + "&z=17&output=embed";
 $("mapa").href = $("mapa-toque").href = CONFIG.linkMaps || "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(donde);
 $("waze").href = "https://waze.com/ul?ll=" + encodeURIComponent(donde) + "&navigate=yes";
 
@@ -936,7 +945,7 @@ function mostrarConfirmacion(d) {
   $("txt-conf-titulo").textContent = `¡Equipo confirmado, ${d.nombre}!`;
   $("txt-conf-pases").textContent = textoPersonas(d);
   const url = linkMiPase();
-  $("lnk-mi-pase").href = url;
+  $("lnk-mi-pase").href = url + (LIGERA ? "&ligera" : "");
   $("qr-confirmacion").src = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&color=263B27&bgcolor=FFFFFF&data=${encodeURIComponent(url)}`;
 }
 
@@ -1072,12 +1081,35 @@ function iniciarFlotante() {
 }
 
 /* Música en loop. Web Audio y no <audio loop>, que deja un silencio en cada vuelta */
-const musicaBytes = CONFIG.musica
+const musicaBytes = CONFIG.musica && !LIGERA
   ? fetch(CONFIG.musica).then((r) => r.ok ? r.arrayBuffer() : null).catch(() => null)
   : null;
 const AC = window.AudioContext || window.webkitAudioContext;
 const audioCtx = AC ? new AC() : null;   // suele nacer en silencio: el navegador lo activa con el primer toque
+// Versión ligera: <audio> va leyendo el archivo por partes, en vez de guardar ~27 MB de sonido descomprimido
+const audioLigero = CONFIG.musica && LIGERA ? new Audio() : null;
+if (audioLigero) {
+  audioLigero.volume = CONFIG.musicaVolumen;
+  audioLigero.onended = () => {   // el archivo dura un poco más que musicaLoopFin: se compensa al regresar
+    audioLigero.currentTime = CONFIG.musicaLoopInicio + audioLigero.duration - CONFIG.musicaLoopFin;
+    audioLigero.play();
+  };
+}
+function controlMusica(sonar, callar) {
+  const btn = $("btn-musica");
+  const aplicar = () => btn.getAttribute("aria-pressed") === "true" && !document.hidden ? sonar() : callar();
+  btn.onclick = () => { btn.setAttribute("aria-pressed", String(btn.getAttribute("aria-pressed") !== "true")); aplicar(); };
+  document.addEventListener("visibilitychange", aplicar);
+  btn.hidden = false;
+  aplicar();
+}
 async function iniciarMusica() {
+  if (audioLigero) {
+    audioLigero.currentTime = 0;
+    audioLigero.muted = false;
+    controlMusica(() => audioLigero.play().catch(() => {}), () => audioLigero.pause());
+    return;
+  }
   if (!musicaBytes || !audioCtx) return;
   const bytes = await musicaBytes;
   if (!bytes) return;
@@ -1090,12 +1122,7 @@ async function iniciarMusica() {
   fuente.connect(volumen).connect(audioCtx.destination);
   fuente.start();
 
-  const btn = $("btn-musica");
-  const aplicar = () => btn.getAttribute("aria-pressed") === "true" && !document.hidden ? audioCtx.resume() : audioCtx.suspend();
-  btn.onclick = () => { btn.setAttribute("aria-pressed", String(btn.getAttribute("aria-pressed") !== "true")); aplicar(); };
-  document.addEventListener("visibilitychange", aplicar);
-  btn.hidden = false;
-  aplicar();
+  controlMusica(() => audioCtx.resume(), () => audioCtx.suspend());
 }
 
 /* Sonido de la Pokéball al sacudirse: dos golpecitos, "toc-toc" */
@@ -1128,6 +1155,11 @@ function abrirInvitacion() {
   if (abriendo) return;
   abriendo = true;
   if (audioCtx) audioCtx.resume().then(() => { sonarSacudida(); setTimeout(sonarSacudida, 450); });
+  if (audioLigero) {   // arranca en silencio dentro del toque, porque después el navegador lo bloquearía
+    audioLigero.src = CONFIG.musica;
+    audioLigero.muted = true;
+    audioLigero.play().catch(() => {});
+  }
   $("btn-abrir").disabled = true;
   $("btn-ball").disabled = true;
   $("portada").classList.add("sacudiendo");
