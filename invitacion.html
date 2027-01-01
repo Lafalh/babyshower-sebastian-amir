@@ -18,7 +18,7 @@
 <link rel="icon" href="img/pokeball.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Jersey+10&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Jersey+10&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <link rel="preload" as="image" href="img/pokeball_abierta.png">
 <script src="ajustes.js?v=2"></script>
 <style>
@@ -821,7 +821,7 @@ if (CONFIG.mostrarCambioFondo) {
 const titulo = "Baby shower de " + CONFIG.nombreBebe;
 document.title = titulo;
 // Sprites: animados, o su primer cuadro en la versión ligera
-document.querySelectorAll("img[data-poke]").forEach((i) => { i.src = `img/${i.dataset.poke}${LIGERA ? "_fijo.png" : ".gif"}`; });
+document.querySelectorAll("img[data-poke]").forEach((i) => { i.src = `img/${i.dataset.poke}${window.LIGERA ? "_fijo.png" : ".gif"}`; });
 $("nombre").textContent = CONFIG.nombreBebe;
 $("papas").textContent = CONFIG.papas;
 $("mensaje").textContent = CONFIG.mensaje;
@@ -831,7 +831,7 @@ $("limite").textContent = CONFIG.fechaLimiteConfirmar;
 
 // Mapa y enlaces
 const donde = CONFIG.coordenadas;
-if (!LIGERA) $("mapa-embed").src = "https://www.google.com/maps?q=" + encodeURIComponent(donde) + "&z=17&output=embed";
+if (!window.LIGERA) $("mapa-embed").src = "https://www.google.com/maps?q=" + encodeURIComponent(donde) + "&z=17&output=embed";
 $("mapa").href = $("mapa-toque").href = CONFIG.linkMaps || "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(donde);
 $("waze").href = "https://waze.com/ul?ll=" + encodeURIComponent(donde) + "&navigate=yes";
 
@@ -945,7 +945,7 @@ function mostrarConfirmacion(d) {
   $("txt-conf-titulo").textContent = `¡Equipo confirmado, ${d.nombre}!`;
   $("txt-conf-pases").textContent = textoPersonas(d);
   const url = linkMiPase();
-  $("lnk-mi-pase").href = url + (LIGERA ? "&ligera" : "");
+  $("lnk-mi-pase").href = url + (window.LIGERA ? "&ligera" : "");
   $("qr-confirmacion").src = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&color=263B27&bgcolor=FFFFFF&data=${encodeURIComponent(url)}`;
 }
 
@@ -1050,7 +1050,7 @@ function iniciarRSVP() {
           body: JSON.stringify(datos)
         });
       } else {
-        console.warn("Falta pegar la URL /exec en ajustes.js (ver CONFIGURACION.md).");
+        throw new Error("Sin URL /exec: ajustes.js no cargó o falta configurarlo (ver CONFIGURACION.md)");
       }
       recordarConfirmacion(datos);
       mostrarConfirmacion(datos);
@@ -1081,18 +1081,21 @@ function iniciarFlotante() {
 }
 
 /* Música en loop. Web Audio y no <audio loop>, que deja un silencio en cada vuelta */
-const musicaBytes = CONFIG.musica && !LIGERA
+const musicaBytes = CONFIG.musica && !window.LIGERA
   ? fetch(CONFIG.musica).then((r) => r.ok ? r.arrayBuffer() : null).catch(() => null)
   : null;
 const AC = window.AudioContext || window.webkitAudioContext;
-const audioCtx = AC ? new AC() : null;   // suele nacer en silencio: el navegador lo activa con el primer toque
+let audioCtx = null;   // suele nacer en silencio: el navegador lo activa con el primer toque
+try { audioCtx = AC ? new AC() : null; } catch (e) {}
+// El sonido es opcional: en algunos teléfonos falla o no devuelve promesa, y nunca debe impedir abrir la invitación
+const intentar = (fn) => new Promise((ok) => ok(fn())).catch(() => {});
 // Versión ligera: <audio> va leyendo el archivo por partes, en vez de guardar ~27 MB de sonido descomprimido
-const audioLigero = CONFIG.musica && LIGERA ? new Audio() : null;
+const audioLigero = CONFIG.musica && window.LIGERA ? new Audio() : null;
 if (audioLigero) {
   audioLigero.volume = CONFIG.musicaVolumen;
   audioLigero.onended = () => {   // el archivo dura un poco más que musicaLoopFin: se compensa al regresar
     audioLigero.currentTime = CONFIG.musicaLoopInicio + audioLigero.duration - CONFIG.musicaLoopFin;
-    audioLigero.play();
+    intentar(() => audioLigero.play());
   };
 }
 function controlMusica(sonar, callar) {
@@ -1107,7 +1110,7 @@ async function iniciarMusica() {
   if (audioLigero) {
     audioLigero.currentTime = 0;
     audioLigero.muted = false;
-    controlMusica(() => audioLigero.play().catch(() => {}), () => audioLigero.pause());
+    controlMusica(() => intentar(() => audioLigero.play()), () => audioLigero.pause());
     return;
   }
   if (!musicaBytes || !audioCtx) return;
@@ -1122,7 +1125,7 @@ async function iniciarMusica() {
   fuente.connect(volumen).connect(audioCtx.destination);
   fuente.start();
 
-  controlMusica(() => audioCtx.resume(), () => audioCtx.suspend());
+  controlMusica(() => intentar(() => audioCtx.resume()), () => intentar(() => audioCtx.suspend()));
 }
 
 /* Sonido de la Pokéball al sacudirse: dos golpecitos, "toc-toc" */
@@ -1146,7 +1149,7 @@ function sonarSacudida() {
 }));
 /* Tocar cualquier parte de la portada activa el sonido */
 $("portada").addEventListener("click", () => {
-  if (audioCtx && audioCtx.state !== "running") audioCtx.resume().then(() => { if (!abriendo) sonarSacudida(); });
+  if (audioCtx && audioCtx.state !== "running") intentar(() => audioCtx.resume()).then(() => { if (!abriendo) sonarSacudida(); });
 });
 
 /* Abrir la invitación: la Pokéball se sacude dos veces y se abre */
@@ -1154,19 +1157,20 @@ let abriendo = false;
 function abrirInvitacion() {
   if (abriendo) return;
   abriendo = true;
-  if (audioCtx) audioCtx.resume().then(() => { sonarSacudida(); setTimeout(sonarSacudida, 450); });
-  if (audioLigero) {   // arranca en silencio dentro del toque, porque después el navegador lo bloquearía
-    audioLigero.src = CONFIG.musica;
-    audioLigero.muted = true;
-    audioLigero.play().catch(() => {});
-  }
   $("btn-abrir").disabled = true;
   $("btn-ball").disabled = true;
   $("portada").classList.add("sacudiendo");
   setTimeout(soltarPokeball, 950);
+  // El sonido va al final: la apertura ya quedó programada
+  if (audioCtx) intentar(() => audioCtx.resume()).then(() => { sonarSacudida(); setTimeout(sonarSacudida, 450); });
+  if (audioLigero) {   // arranca en silencio dentro del toque, porque después el navegador lo bloquearía
+    audioLigero.src = CONFIG.musica;
+    audioLigero.muted = true;
+    intentar(() => audioLigero.play());
+  }
 }
 function soltarPokeball() {
-  iniciarMusica();
+  intentar(iniciarMusica);
   $("portada").classList.replace("sacudiendo", "abriendo");
   setTimeout(() => { $("img-ball").src = "img/pokeball_abierta.png"; }, 340);
   setTimeout(() => {

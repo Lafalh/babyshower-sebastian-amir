@@ -8,7 +8,7 @@
 <link rel="icon" href="img/pokeball.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Jersey+10&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Jersey+10&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <script src="ajustes.js?v=2"></script>
 <style>
 :root{
@@ -126,8 +126,8 @@ h2{ font-size:1.85rem; font-weight:400; color:var(--hoja-osc); margin-bottom:8px
 const URL_API = (window.AJUSTES && AJUSTES.urlAppsScript) || "";
 const $ = (id) => document.getElementById(id);
 const params = new URLSearchParams(location.search);
-document.querySelectorAll("img[data-poke]").forEach((i) => { i.src = `img/${i.dataset.poke}${LIGERA ? "_fijo.png" : ".gif"}`; });
-if (LIGERA) $("volver").href += "?ligera";
+document.querySelectorAll("img[data-poke]").forEach((i) => { i.src = `img/${i.dataset.poke}${window.LIGERA ? "_fijo.png" : ".gif"}`; });
+if (window.LIGERA) $("volver").href += "?ligera";
 else document.querySelector(".mapa").src = document.querySelector(".mapa").dataset.src;
 const idParam = params.get("id");
 const nombreParam = params.get("invitado") || params.get("nombre");
